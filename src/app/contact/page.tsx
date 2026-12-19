@@ -102,7 +102,7 @@ export default function ContactPage() {
                       rel="noopener noreferrer"
                       className="flex items-center justify-between rounded-xl border border-[#E4E7EC] bg-[#F6F7F2] px-4 py-3 font-medium text-[#101828] transition-colors hover:border-[#7167E8]"
                     >
-                      <span>Instagram (@interactup.in)</span>
+                      <span>Instagram (@interactup)</span>
                       <ArrowUpRight className="h-4 w-4 text-[#667085]" />
                     </a>
                   </li>

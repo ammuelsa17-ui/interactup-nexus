@@ -174,7 +174,7 @@ export function OpportunityCard({
             rel="noopener noreferrer"
             className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[10px] bg-[#C8F36B] px-4 text-xs font-semibold text-[#101828] transition-colors hover:bg-[#B7E554]"
           >
-            Open official link
+            {opportunity.ctaLabel ?? "Open official link"}
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
         ) : opportunity.status === "completed" ? (

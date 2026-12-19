@@ -50,7 +50,7 @@ export default function LaunchpadPage() {
               variant="outlineLight"
               size="lg"
             >
-              Apply for Mind Nutrients
+              Apply for Invitation
               <ArrowUpRight className="h-4 w-4" />
             </Button>
           </div>
@@ -114,7 +114,9 @@ export default function LaunchpadPage() {
                 <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#7167E8]/15 text-[#7167E8]">
                   <Brain className="h-6 w-6" />
                 </span>
-                <Badge variant="lime">Open Application</Badge>
+                <Badge variant="dark" className="border-[#C8F36B]/40 text-[#C8F36B]">
+                  Invite-only · Apply for Invitation
+                </Badge>
               </div>
               <h2 className="mt-5 text-2xl font-semibold tracking-tight text-[#101828]">
                 Mind Nutrients Learning Cohort
@@ -141,7 +143,7 @@ export default function LaunchpadPage() {
                   variant="dark"
                   size="md"
                 >
-                  Open Mind Nutrients Application
+                  Open Invite Allocation Form
                   <ArrowUpRight className="h-4 w-4" />
                 </Button>
                 <Button href="/programs/mind-nutrients" variant="secondary" size="md">

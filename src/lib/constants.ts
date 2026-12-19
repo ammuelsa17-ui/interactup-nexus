@@ -3,7 +3,7 @@ export const OFFICIAL_LINKS = {
   speakerBooth: "https://interactup.in/booth",
   whatsappCommunity: "https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0",
   whatsappLabel: "Join Official Community",
-  instagram: "https://www.instagram.com/interactup.in/",
+  instagram: "https://www.instagram.com/interactup/",
   linkedin: "https://www.linkedin.com/company/interactup/",
   startupPitchForm: "https://forms.gle/HYiU5XBBmQqhFTzx6",
   mindNutrientsForm: "https://forms.gle/HPDf9FKAobU9k91t7",

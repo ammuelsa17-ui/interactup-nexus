@@ -50,6 +50,7 @@ export interface Opportunity {
   dateNote?: string;
   initiativeSlug?: string;
   applicationUrl?: string;
+  ctaLabel?: string;
   sourceLabel: string;
   sourceUrl?: string;
 }
