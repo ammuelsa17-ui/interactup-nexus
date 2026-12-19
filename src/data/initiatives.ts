@@ -1,0 +1,282 @@
+import { Initiative } from "@/types";
+import { OFFICIAL_LINKS } from "@/lib/constants";
+
+export const INITIATIVES: Initiative[] = [
+  // A. Soft Skills & Leadership
+  {
+    id: "init-core-student",
+    slug: "core-student-community",
+    title: "Core Student Community",
+    shortTagline: "Peer-led growth, leadership habits, and campus representation.",
+    category: "Soft Skills & Leadership",
+    description:
+      "The foundational InteractUp circle bringing college students together for collaborative learning, structured discussions, peer accountability, and active participation across campus activities.",
+    audience: ["student", "college"],
+    benefits: [
+      "Peer-to-peer communication practice",
+      "Cross-campus student networking",
+      "Exposure to student leadership roles",
+      "Direct access to flagship InteractUp programs",
+    ],
+    format: "Ongoing community & campus sessions",
+    commitment: "medium",
+    goals: ["community", "leadership", "speaking"],
+    officialUrl: OFFICIAL_LINKS.website,
+    highlight: true,
+  },
+  {
+    id: "init-fluency-weekend",
+    slug: "fluency-weekend-sessions",
+    title: "Fluency & Weekend Sessions",
+    shortTagline: "Practical English fluency and structured weekend speaking drills.",
+    category: "Soft Skills & Leadership",
+    description:
+      "Consistent weekend speaking sessions focused on spontaneous articulation, vocabulary confidence, listening discipline, and constructive peer feedback in a low-pressure setting.",
+    audience: ["student", "professional"],
+    benefits: [
+      "Guided impromptu speaking exercises",
+      "Constructive fluency feedback loops",
+      "Confidence building for interviews and presentations",
+      "Consistent weekend practice rhythm",
+    ],
+    format: "Weekend interactive cohorts",
+    commitment: "low",
+    goals: ["speaking", "career"],
+    officialUrl: OFFICIAL_LINKS.speakerBooth,
+  },
+  {
+    id: "init-inspiretalk",
+    slug: "inspiretalk",
+    title: "InspireTalk",
+    shortTagline: "Flagship public-speaking, debate, and storytelling showcases.",
+    category: "Soft Skills & Leadership",
+    description:
+      "A stage-ready speaking initiative supporting prepared talks, debates, and moderated discussions. Part of InteractUp's ecosystem reporting 120+ public-speaking and debate showcases.",
+    audience: ["student", "professional", "college"],
+    benefits: [
+      "Real stage and showcase experience",
+      "Structured debate and rebuttal practice",
+      "Audience engagement and storytelling polish",
+      "Recognition across peer communities",
+    ],
+    format: "Showcases, debates & speaker forums",
+    commitment: "medium",
+    goals: ["speaking", "leadership"],
+    officialUrl: OFFICIAL_LINKS.speakerBooth,
+    highlight: true,
+  },
+  {
+    id: "init-theatre-group",
+    slug: "theatre-group",
+    title: "Theatre Group",
+    shortTagline: "Expressive confidence, voice modulation, and stage presence.",
+    category: "Soft Skills & Leadership",
+    description:
+      "An expressive creative circle using improvisation, role-play, and ensemble performance to sharpen presence, emotional intelligence, body language, and collaborative storytelling.",
+    audience: ["student"],
+    benefits: [
+      "Voice control and confident body language",
+      "Improvisation under pressure",
+      "Creative teamwork and script collaboration",
+      "Memorable cultural and campus performances",
+    ],
+    format: "Workshops & ensemble rehearsals",
+    commitment: "medium",
+    goals: ["speaking", "community"],
+    officialUrl: OFFICIAL_LINKS.website,
+  },
+
+  // B. Careers & Professional Development
+  {
+    id: "init-professionals",
+    slug: "interactup-professionals",
+    title: "InteractUp Professionals",
+    shortTagline: "Early-career networking, mentorship, and industry perspective.",
+    category: "Careers & Professional Development",
+    description:
+      "A dedicated track connecting young professionals and senior students with workplace conversations, cross-functional peer learning, and career transition insights.",
+    audience: ["professional", "student", "company"],
+    benefits: [
+      "Cross-industry peer conversations",
+      "Career clarity and role exploration",
+      "Practical workplace communication skills",
+      "Bridge between campuses and corporate teams",
+    ],
+    format: "Networking sessions & career circles",
+    commitment: "low",
+    goals: ["career", "community"],
+    officialUrl: OFFICIAL_LINKS.linkedin,
+    highlight: true,
+  },
+  {
+    id: "init-mind-nutrients",
+    slug: "mind-nutrients",
+    title: "Mind Nutrients",
+    shortTagline: "Structured reading, reflection, and high-signal idea exchanges.",
+    category: "Careers & Professional Development",
+    description:
+      "A knowledge-oriented circle centered on curating ideas, critical thinking, book/article reflections, and thoughtful discussions that build intellectual depth beyond textbooks.",
+    audience: ["student", "professional"],
+    benefits: [
+      "Critical thinking and synthesis practice",
+      "Consistent learning and reading habits",
+      "Structured group reflection sessions",
+      "Exposure to diverse perspectives",
+    ],
+    format: "Curated reading & discussion circles",
+    commitment: "low",
+    goals: ["career", "leadership"],
+    officialUrl: OFFICIAL_LINKS.website,
+  },
+  {
+    id: "init-linkedin-branding",
+    slug: "linkedin-personal-branding",
+    title: "LinkedIn Personal Branding",
+    shortTagline: "Turn real work into a credible professional digital presence.",
+    category: "Careers & Professional Development",
+    description:
+      "Hands-on guidance for building an authentic LinkedIn profile, articulating projects clearly, writing thoughtful posts, and networking professionally without gimmicks.",
+    audience: ["student", "professional", "founder"],
+    benefits: [
+      "Profile positioning and headline clarity",
+      "Practical content structuring frameworks",
+      "Consistent professional visibility habits",
+      "Inbound networking readiness",
+    ],
+    format: "Workshops & peer profile reviews",
+    commitment: "low",
+    goals: ["career", "leadership"],
+    officialUrl: OFFICIAL_LINKS.linkedin,
+  },
+
+  // C. Entrepreneurship & Execution
+  {
+    id: "init-live-projects",
+    slug: "live-projects",
+    title: "Live Projects",
+    shortTagline: "Applied field audits, research, and real-world brand execution.",
+    category: "Entrepreneurship & Execution",
+    description:
+      "Hands-on execution tracks connecting student teams with real business problems — including mystery audits, fixed asset audits, stock audits, youth research, and campus activations.",
+    audience: ["student", "college", "company"],
+    benefits: [
+      "Real-world problem solving beyond classrooms",
+      "Structured reporting and field discipline",
+      "Portfolio-worthy project experience",
+      "Direct institutional and brand collaboration",
+    ],
+    format: "Project-based execution sprints",
+    commitment: "high",
+    goals: ["projects", "career", "leadership"],
+    officialUrl: OFFICIAL_LINKS.website,
+    highlight: true,
+  },
+  {
+    id: "init-blueprint-syndicate",
+    slug: "blueprint-syndicate",
+    title: "Blueprint Syndicate",
+    shortTagline: "Systems thinking, venture strategy, and execution playbooks.",
+    category: "Entrepreneurship & Execution",
+    description:
+      "A focused builder collective translating ambiguous ideas into structured blueprints, product thinking, go-to-market plans, and disciplined execution roadmaps.",
+    audience: ["founder", "student", "professional"],
+    benefits: [
+      "Structured problem breakdown and strategy",
+      "Peer review of plans and business models",
+      "Execution accountability among builders",
+      "Exposure to venture and product frameworks",
+    ],
+    format: "Strategy sprints & peer syndicates",
+    commitment: "high",
+    goals: ["startup", "projects", "leadership"],
+    officialUrl: OFFICIAL_LINKS.website,
+    highlight: true,
+  },
+  {
+    id: "init-startup-group",
+    slug: "start-up-group",
+    title: "Start-Up Group",
+    shortTagline: "Builders, early-stage founders, pitching practice, and mentorship.",
+    category: "Entrepreneurship & Execution",
+    description:
+      "InteractUp's entrepreneurship ecosystem for aspiring and active founders to validate concepts, exchange feedback, sharpen pitches, and find collaborators.",
+    audience: ["founder", "student", "professional"],
+    benefits: [
+      "Access to fellow builders and co-founder energy",
+      "Pitch refinement and constructive critique",
+      "Early-stage validation discussions",
+      "Mentorship-oriented founder community",
+    ],
+    format: "Founder huddles & pitching forums",
+    commitment: "high",
+    goals: ["startup", "community"],
+    officialUrl: OFFICIAL_LINKS.website,
+    highlight: true,
+  },
+
+  // D. Community, Wellbeing & Global
+  {
+    id: "init-connect-circle",
+    slug: "connect-circle",
+    title: "Connect Circle",
+    shortTagline: "Meaningful conversations, belonging, and peer support.",
+    category: "Community, Wellbeing & Global",
+    description:
+      "A welcoming space designed to foster genuine human connection, open conversation, emotional wellbeing, and supportive relationships across a growing youth network.",
+    audience: ["student", "professional"],
+    benefits: [
+      "Authentic, judgment-free conversations",
+      "Balanced focus on growth and wellbeing",
+      "Cross-campus friendships and support",
+      "Accessible entry point for newcomers",
+    ],
+    format: "Interactive community circles",
+    commitment: "low",
+    goals: ["community"],
+    officialUrl: OFFICIAL_LINKS.website,
+  },
+  {
+    id: "init-social",
+    slug: "interactup-social",
+    title: "InteractUp Social",
+    shortTagline: "Purpose-driven initiatives creating grounded community impact.",
+    category: "Community, Wellbeing & Global",
+    description:
+      "A social-impact wing mobilizing youth energy toward awareness drives, community volunteering, and responsible civic participation.",
+    audience: ["student", "college", "company"],
+    benefits: [
+      "Hands-on volunteering and civic engagement",
+      "Empathy-driven team leadership",
+      "Community outreach planning experience",
+      "Collaboration with institutions and partners",
+    ],
+    format: "Campaigns, drives & volunteering",
+    commitment: "medium",
+    goals: ["community", "leadership", "projects"],
+    officialUrl: OFFICIAL_LINKS.website,
+  },
+  {
+    id: "init-international",
+    slug: "interactup-international",
+    title: "InteractUp International",
+    shortTagline: "Global perspective, cross-cultural dialogue, and wider horizons.",
+    category: "Community, Wellbeing & Global",
+    description:
+      "Expanding InteractUp's collaborative spirit beyond regional borders through international discussions, global awareness, and cross-cultural peer exchange.",
+    audience: ["student", "professional", "founder", "college"],
+    benefits: [
+      "Cross-cultural communication readiness",
+      "Exposure to global trends and opportunities",
+      "Broader peer perspective across regions",
+      "Preparation for international collaborations",
+    ],
+    format: "Global dialogues & exchange sessions",
+    commitment: "low",
+    goals: ["community", "career"],
+    officialUrl: OFFICIAL_LINKS.website,
+  },
+];
+
+export function getInitiativeBySlug(slug: string): Initiative | undefined {
+  return INITIATIVES.find((item) => item.slug === slug);
+}
