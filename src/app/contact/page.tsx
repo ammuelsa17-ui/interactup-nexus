@@ -1,13 +1,13 @@
-import { ArrowUpRight, Globe, Mail } from "lucide-react";
+import { ArrowUpRight, Globe, MessageCircle } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
-import { OFFICIAL_LINKS } from "@/lib/constants";
+import { OFFICIAL_LINKS, SITE_META } from "@/lib/constants";
 
 export const metadata = {
   title: "Contact & Partnership Enquiry",
   description:
-    "Connect with InteractUp for college chapters, corporate collaborations, or community participation.",
+    "Connect with InteractUp through its official public WhatsApp community and website for college chapters, corporate collaborations, or community participation.",
 };
 
 export default function ContactPage() {
@@ -41,10 +41,24 @@ export default function ContactPage() {
                   Official channels
                 </h2>
                 <p className="mt-1.5 text-sm text-[#667085]">
-                  Direct links to verified InteractUp destinations.
+                  Direct links to verified public InteractUp destinations.
                 </p>
 
                 <ul className="mt-5 space-y-3 text-sm">
+                  <li>
+                    <a
+                      href={OFFICIAL_LINKS.whatsappCommunity}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between rounded-xl border border-[#B7E554] bg-[#C8F36B] px-4 py-3 font-semibold text-[#101828] transition-colors hover:bg-[#B7E554]"
+                    >
+                      <span className="inline-flex items-center gap-2">
+                        <MessageCircle className="h-4 w-4" />
+                        Official WhatsApp Community
+                      </span>
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  </li>
                   <li>
                     <a
                       href={OFFICIAL_LINKS.website}
@@ -92,19 +106,11 @@ export default function ContactPage() {
                       <ArrowUpRight className="h-4 w-4 text-[#667085]" />
                     </a>
                   </li>
-                  <li>
-                    <a
-                      href={`mailto:${OFFICIAL_LINKS.contactEmail}`}
-                      className="flex items-center justify-between rounded-xl border border-[#E4E7EC] bg-[#F6F7F2] px-4 py-3 font-medium text-[#101828] transition-colors hover:border-[#7167E8]"
-                    >
-                      <span className="inline-flex items-center gap-2">
-                        <Mail className="h-4 w-4 text-[#7167E8]" />
-                        {OFFICIAL_LINKS.contactEmail}
-                      </span>
-                      <ArrowUpRight className="h-4 w-4 text-[#667085]" />
-                    </a>
-                  </li>
                 </ul>
+
+                <p className="mt-5 border-t border-[#E4E7EC] pt-4 text-xs leading-relaxed text-[#667085]">
+                  {SITE_META.contactDisclaimer}
+                </p>
               </div>
             </aside>
           </div>

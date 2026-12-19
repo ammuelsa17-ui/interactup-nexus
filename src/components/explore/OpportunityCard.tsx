@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Calendar, Users } from "lucide-react";
+import { ArrowUpRight, Calendar, Compass, Users } from "lucide-react";
 import { Opportunity } from "@/types";
 import { Badge } from "@/components/ui/Badge";
 import { AUDIENCE_LABELS } from "@/lib/constants";
@@ -12,9 +12,9 @@ const STATUS_CONFIG: Record<
   Opportunity["status"],
   { label: string; variant: "lime" | "upcoming" | "outline" }
 > = {
-  open: { label: "Open / Ongoing", variant: "lime" },
+  active: { label: "Active / Evergreen", variant: "lime" },
   upcoming: { label: "Upcoming cycle", variant: "upcoming" },
-  historical: { label: "Historical archive", variant: "outline" },
+  completed: { label: "Completed / Past", variant: "outline" },
 };
 
 export function OpportunityCard({ opportunity }: OpportunityCardProps) {
@@ -49,6 +49,24 @@ export function OpportunityCard({ opportunity }: OpportunityCardProps) {
             <span>{opportunity.dateNote}</span>
           </div>
         )}
+        <div className="flex items-start gap-2">
+          <Compass className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#7167E8]" />
+          <span>
+            <strong className="font-medium text-[#101828]">Source:</strong>{" "}
+            {opportunity.sourceUrl ? (
+              <a
+                href={opportunity.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-[#E4E7EC] underline-offset-2 hover:text-[#101828]"
+              >
+                {opportunity.sourceLabel}
+              </a>
+            ) : (
+              opportunity.sourceLabel
+            )}
+          </span>
+        </div>
       </div>
 
       <div className="mt-4 flex flex-wrap gap-1.5">
@@ -73,16 +91,16 @@ export function OpportunityCard({ opportunity }: OpportunityCardProps) {
             Open official link
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
-        ) : opportunity.status === "historical" ? (
+        ) : opportunity.status === "completed" ? (
           <span className="text-xs font-medium text-[#667085]">
-            Reference only (not active)
+            Completed archive (closed)
           </span>
         ) : (
           <Link
             href="/contact"
             className="inline-flex h-10 items-center gap-1.5 rounded-[10px] border border-[#E4E7EC] bg-[#F6F7F2] px-4 text-xs font-semibold text-[#101828] transition-colors hover:border-[#101828]"
           >
-            Enquire via contact
+            Prepare enquiry
           </Link>
         )}
 

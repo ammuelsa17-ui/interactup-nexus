@@ -5,15 +5,31 @@ import { Footer } from "@/components/layout/Footer";
 import { SITE_META } from "@/lib/constants";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://interactup-nexus-tau.vercel.app"),
   title: {
     default: `${SITE_META.name} — Youth Opportunity, Leadership & Collaboration`,
     template: `%s | ${SITE_META.name}`,
   },
   description: SITE_META.description,
   openGraph: {
-    title: SITE_META.name,
+    title: `${SITE_META.name} — Your Potential Deserves a Bigger Platform`,
     description: SITE_META.description,
     type: "website",
+    siteName: SITE_META.name,
+    images: [
+      {
+        url: "/og-image.svg",
+        width: 1200,
+        height: 630,
+        alt: "InteractUp Nexus — 13+ specialized ecosystems across 5 pathways",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_META.name,
+    description: SITE_META.description,
+    images: ["/og-image.svg"],
   },
 };
 

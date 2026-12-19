@@ -4,15 +4,15 @@ export const AUDIENCE_PATHWAYS: AudiencePathway[] = [
   {
     id: "student",
     title: "Students",
-    subtitle: "Build confidence, skills, and real experience",
+    subtitle: "Skills, projects, and competitions",
     description:
-      "Find speaking circles, weekend fluency cohorts, live projects, competitions, and supportive peer communities that prepare you beyond classrooms.",
+      "Join speaking circles, weekend fluency cohorts, live projects, national challenges, and campus chapters built for real growth beyond classrooms.",
     href: "/students",
     ctaLabel: "Explore student path",
     highlights: [
-      "Public speaking & fluency practice",
+      "JAM, debates & speaking practice",
       "Hands-on live projects & audits",
-      "Career positioning & peer mentorship",
+      "Campus chapters & peer mentorship",
     ],
     featuredSlugs: [
       "core-student-community",
@@ -24,15 +24,15 @@ export const AUDIENCE_PATHWAYS: AudiencePathway[] = [
   {
     id: "professional",
     title: "Professionals",
-    subtitle: "Sharpen voice, network, and career trajectory",
+    subtitle: "Networking and career growth",
     description:
-      "Connect with ambitious peers across industries, deepen critical thinking, strengthen LinkedIn presence, and exchange workplace insights.",
+      "Connect with ambitious peers across industries, deepen critical thinking via Mind Nutrients, and strengthen your LinkedIn positioning.",
     href: "/professionals",
     ctaLabel: "Explore professional path",
     highlights: [
-      "Cross-industry peer networking",
-      "Personal branding & articulation",
-      "Mind Nutrients idea exchanges",
+      "Cross-industry networking meetups",
+      "Mentorship & career referrals",
+      "Mind Nutrients timed teach-backs",
     ],
     featuredSlugs: [
       "interactup-professionals",
@@ -44,15 +44,15 @@ export const AUDIENCE_PATHWAYS: AudiencePathway[] = [
   {
     id: "founder",
     title: "Founders",
-    subtitle: "Validate ideas with builders who execute",
+    subtitle: "Innovation, pitching, and building",
     description:
-      "Turn concepts into structured blueprints, refine pitches with peer feedback, and connect with execution-focused collaborators across the ecosystem.",
+      "Co-create venture blueprints through Blueprint Syndicate, refine pitches with peer feedback, and meet collaborators who execute.",
     href: "/founders",
     ctaLabel: "Explore founder path",
     highlights: [
-      "Blueprint Syndicate strategy sprints",
-      "Pitch refinement & feedback",
-      "Builder and collaborator network",
+      "Blueprint Syndicate co-creation",
+      "Start-Up Group founder check-ins",
+      "Co-founder & builder discovery",
     ],
     featuredSlugs: [
       "start-up-group",
@@ -63,21 +63,40 @@ export const AUDIENCE_PATHWAYS: AudiencePathway[] = [
   },
   {
     id: "college",
-    title: "Colleges & Partners",
-    subtitle: "Campus chapters, competitions & field execution",
+    title: "Colleges",
+    subtitle: "Chapters and campus initiatives",
     description:
-      "Institutions collaborate on chapters and student readiness; brands partner on mystery audits, asset audits, stock audits, and youth research.",
+      "Partner on official campus chapters, InspireTalk debate showcases, customizable university immersions, and student readiness tracks.",
     href: "/colleges",
-    ctaLabel: "Explore partnerships",
+    ctaLabel: "Explore college portal",
     highlights: [
-      "Campus chapters & debate showcases",
-      "Mystery, asset & stock audit execution",
-      "Youth insights & brand activations",
+      "Official campus chapter onboarding",
+      "Speaking showcases & competitions",
+      "Student project & readiness pathways",
+    ],
+    featuredSlugs: [
+      "core-student-community",
+      "inspiretalk",
+      "live-projects",
+      "interactup-social",
+    ],
+  },
+  {
+    id: "company",
+    title: "Corporate & Brand Partners",
+    subtitle: "Research, field audits, and activations",
+    description:
+      "Collaborate with coordinated youth teams for mystery audits, fixed asset audits, stock audits, youth research, and campus activations.",
+    href: "/partners",
+    ctaLabel: "Explore partner portal",
+    highlights: [
+      "Mystery, asset & stock audits",
+      "First-hand youth research insights",
+      "Campus activations & collaborations",
     ],
     featuredSlugs: [
       "live-projects",
-      "inspiretalk",
-      "core-student-community",
+      "interactup-professionals",
       "interactup-social",
     ],
   },

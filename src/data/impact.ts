@@ -36,25 +36,25 @@ export const HOW_IT_WORKS = [
     step: "01",
     title: "Choose your pathway",
     description:
-      "Select whether you are joining as a student, young professional, founder, college, or corporate partner.",
+      "Pick your role across students, young professionals, founders, colleges, or corporate and brand partners.",
   },
   {
     step: "02",
     title: "Match with initiatives",
     description:
-      "Filter all 13 ecosystems or use the 3-step Nexus Navigator to surface the three circles aligned with your goal and time.",
+      "Filter all 13 official ecosystems or run the 3-step Nexus Navigator to surface your top three matches with clear reasons.",
   },
   {
     step: "03",
-    title: "Join through official channels",
+    title: "Join official channels",
     description:
-      "Step directly into verified official tools like Speaker Booth, LinkedIn, or partnership enquiry channels without broken forms.",
+      "Enter directly via the public WhatsApp community, Speaker Booth (/booth), LinkedIn, or interactup.in — zero broken forms.",
   },
   {
     step: "04",
     title: "Build visible outcomes",
     description:
-      "Develop speaking fluency, execute real-world audits, lead campus initiatives, or sharpen startup blueprints alongside peers.",
+      "Practice speaking fluency, execute field audits, co-create startup blueprints, or launch campus initiatives alongside peers.",
   },
 ];
 
@@ -108,35 +108,35 @@ export const FAQ_ITEMS: FAQItem[] = [
     id: "faq-what-is",
     question: "What is InteractUp Nexus?",
     answer:
-      "InteractUp Nexus is a unified public-facing digital experience that brings together InteractUp's 13 specialized ecosystems for students, young professionals, founders, colleges, and corporate partners.",
+      "InteractUp Nexus is a unified public-facing digital experience organizing InteractUp's 13 specialized ecosystems for students, young professionals, founders, colleges, and corporate partners.",
     category: "General",
   },
   {
-    id: "faq-cost",
-    question: "How can students join an initiative?",
+    id: "faq-join",
+    question: "How do I join InteractUp's public community?",
     answer:
-      "Start by exploring the Programs directory or completing the 3-step Nexus Navigator. From each initiative detail page, you can jump directly to InteractUp's official channels, Speaker Booth, or contact route.",
-    category: "Students",
+      "Use the Join Official Community button in the header, hero, or footer to open InteractUp's official public WhatsApp community invite, or try the 30-second Speaker Booth directly at interactup.in/booth.",
+    category: "Community",
   },
   {
     id: "faq-member-portal",
     question: "Is the internal member login or admin portal included here?",
     answer:
-      "No. Per our Round 1 product scope, InteractUp Nexus focuses on public discovery, audience journeys, and partnership clarity. The existing internal member management and admin workflows remain separate authenticated systems.",
+      "No. InteractUp Nexus focuses strictly on public discovery, audience journeys, and partnership clarity. Member management and master-admin systems remain separate authenticated applications.",
     category: "Platform",
   },
   {
     id: "faq-metrics",
     question: "Are the 6,000+ members and 45+ campus figures independently verified?",
     answer:
-      "Those figures are sourced from InteractUp's official public website and are clearly labeled as organization-reported metrics rather than independently audited figures.",
+      "Those figures come from InteractUp's official public website and are clearly labeled as organization-reported metrics rather than independently audited statistics.",
     category: "Transparency",
   },
   {
     id: "faq-colleges",
-    question: "How do colleges and companies start a partnership enquiry?",
+    question: "How do colleges and corporate brands start a partnership enquiry?",
     answer:
-      "Visit the Colleges or Partners page, review the collaboration tracks, and use the Contact enquiry composer to prepare a structured email draft or reach InteractUp via its official channels.",
+      "Visit the Colleges or Partners page to review collaboration tracks, then use the Contact enquiry composer to copy a structured brief and share it via InteractUp's official website or public WhatsApp community.",
     category: "Partnerships",
   },
   {

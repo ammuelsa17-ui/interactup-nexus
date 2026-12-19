@@ -2,7 +2,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Hero } from "@/components/sections/Hero";
-import { AudienceGrid } from "@/components/sections/AudienceGrid";
+import { EcosystemSection } from "@/components/sections/EcosystemSection";
 import { ImpactStats } from "@/components/sections/ImpactStats";
 import { FeaturedPrograms } from "@/components/sections/FeaturedPrograms";
 import { HowItWorks } from "@/components/sections/HowItWorks";
@@ -15,8 +15,8 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <AudienceGrid />
       <ImpactStats />
+      <EcosystemSection />
       <FeaturedPrograms />
 
       {/* Interactive Nexus Navigator Section */}
@@ -39,27 +39,27 @@ export default function HomePage() {
                 Ready to participate?
               </p>
               <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-                Find your circle or start a collaboration.
+                Join the community or start a collaboration.
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-                Browse active pathways, practice with the official 30-second
-                Speaker Booth, or send a structured partnership enquiry.
+                Enter InteractUp&apos;s public WhatsApp community, browse active
+                pathways, or try the official 30-second Speaker Booth.
               </p>
             </div>
 
             <div className="flex flex-wrap gap-3">
-              <Button href="/explore" variant="primary" size="lg">
-                Explore Opportunities
-                <ArrowRight className="h-4 w-4" />
-              </Button>
               <Button
-                href={OFFICIAL_LINKS.speakerBooth}
+                href={OFFICIAL_LINKS.whatsappCommunity}
                 external
-                variant="outlineLight"
+                variant="primary"
                 size="lg"
               >
-                Open Speaker Booth
+                Join Official Community
                 <ArrowUpRight className="h-4 w-4" />
+              </Button>
+              <Button href="/explore" variant="outlineLight" size="lg">
+                Explore Opportunities
+                <ArrowRight className="h-4 w-4" />
               </Button>
             </div>
           </div>

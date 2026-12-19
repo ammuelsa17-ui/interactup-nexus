@@ -1,12 +1,19 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, CheckCircle2, Clock, Layers, Users } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  CheckCircle2,
+  Compass,
+  Layers,
+  Users,
+} from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { ProgramCard } from "@/components/programs/ProgramCard";
 import { getInitiativeBySlug, INITIATIVES } from "@/data/initiatives";
-import { AUDIENCE_LABELS } from "@/lib/constants";
+import { AUDIENCE_LABELS, OFFICIAL_LINKS } from "@/lib/constants";
 
 export function generateStaticParams() {
   return INITIATIVES.map((item) => ({ slug: item.slug }));
@@ -28,6 +35,12 @@ export async function generateMetadata({
   };
 }
 
+const STYLE_LABELS = {
+  "drop-in": "Light & flexible entry",
+  structured: "Structured cohorts & forums",
+  "hands-on": "Applied projects & co-creation",
+} as const;
+
 export default async function ProgramDetailPage({
   params,
 }: {
@@ -43,13 +56,6 @@ export default async function ProgramDetailPage({
   const related = INITIATIVES.filter(
     (i) => i.category === initiative.category && i.id !== initiative.id
   ).slice(0, 3);
-
-  const commitmentLabel =
-    initiative.commitment === "low"
-      ? "1–2 hours / week"
-      : initiative.commitment === "medium"
-        ? "3–5 hours / week"
-        : "6+ hours / week";
 
   return (
     <>
@@ -93,7 +99,7 @@ export default async function ProgramDetailPage({
                 </p>
 
                 <h3 className="mt-8 text-lg font-semibold text-[#101828]">
-                  Key benefits & outcomes
+                  Key benefits & focus areas
                 </h3>
                 <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {initiative.benefits.map((benefit) => (
@@ -106,6 +112,12 @@ export default async function ProgramDetailPage({
                     </li>
                   ))}
                 </ul>
+
+                <p className="mt-6 rounded-xl border border-[#E4E7EC] bg-[#F6F7F2] px-4 py-3 text-xs text-[#667085]">
+                  Schedule and cohort timing vary by cycle. Check InteractUp&apos;s
+                  official public WhatsApp community or interactup.in for the
+                  latest confirmed session updates.
+                </p>
               </div>
             </div>
 
@@ -127,13 +139,13 @@ export default async function ProgramDetailPage({
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#7167E8]" />
+                    <Compass className="mt-0.5 h-4 w-4 shrink-0 text-[#7167E8]" />
                     <div>
                       <dt className="text-xs text-[#667085]">
-                        Typical commitment
+                        Engagement style
                       </dt>
                       <dd className="font-medium text-[#101828]">
-                        {commitmentLabel}
+                        {STYLE_LABELS[initiative.engagementStyle]}
                       </dd>
                     </div>
                   </div>
@@ -156,25 +168,36 @@ export default async function ProgramDetailPage({
                 </dl>
 
                 <div className="mt-6 flex flex-col gap-3 border-t border-[#E4E7EC] pt-6">
-                  {initiative.officialUrl && (
-                    <Button
-                      href={initiative.officialUrl}
-                      external
-                      variant="primary"
-                      size="md"
-                      className="w-full"
-                    >
-                      Open Official Channel
-                      <ArrowUpRight className="h-4 w-4" />
-                    </Button>
-                  )}
                   <Button
-                    href="/contact"
-                    variant="secondary"
+                    href={OFFICIAL_LINKS.whatsappCommunity}
+                    external
+                    variant="primary"
                     size="md"
                     className="w-full"
                   >
-                    Ask about this program
+                    Join Official Community
+                    <ArrowUpRight className="h-4 w-4" />
+                  </Button>
+                  {initiative.officialUrl &&
+                    initiative.officialUrl !== OFFICIAL_LINKS.whatsappCommunity && (
+                      <Button
+                        href={initiative.officialUrl}
+                        external
+                        variant="secondary"
+                        size="md"
+                        className="w-full"
+                      >
+                        Open Official Resource
+                        <ArrowUpRight className="h-4 w-4" />
+                      </Button>
+                    )}
+                  <Button
+                    href="/contact"
+                    variant="ghost"
+                    size="md"
+                    className="w-full"
+                  >
+                    Prepare partnership enquiry
                   </Button>
                 </div>
               </div>

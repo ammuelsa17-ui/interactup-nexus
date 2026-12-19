@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="limeGlow" cx="35%" cy="25%" r="45%">
+      <stop offset="0%" stop-color="rgba(200,243,107,0.22)"/>
+      <stop offset="100%" stop-color="rgba(200,243,107,0)"/>
+    </radialGradient>
+    <radialGradient id="violetGlow" cx="85%" cy="80%" r="45%">
+      <stop offset="0%" stop-color="rgba(113,103,232,0.24)"/>
+      <stop offset="100%" stop-color="rgba(113,103,232,0)"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#101828"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#limeGlow)"/>
+  <rect width="1200" height="630" fill="url(#violetGlow)"/>
+  <rect x="72" y="72" width="52" height="52" rx="14" fill="#C8F36B"/>
+  <circle cx="98" cy="98" r="14" fill="none" stroke="#101828" stroke-width="3"/>
+  <polygon points="98,87 103,98 98,109 93,98" fill="#101828"/>
+  <text x="142" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">InteractUp</text>
+  <text x="142" y="116" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="2.8" fill="#C8F36B">NEXUS</text>
+  <text x="72" y="260" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="700" fill="#FFFFFF">Your potential deserves</text>
+  <text x="72" y="340" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="700" fill="#C8F36B">a bigger platform.</text>
+  <text x="72" y="410" font-family="system-ui, -apple-system, sans-serif" font-size="26" fill="#CBD5E1">13+ specialized ecosystems connecting students, professionals,</text>
+  <text x="72" y="448" font-family="system-ui, -apple-system, sans-serif" font-size="26" fill="#CBD5E1">founders, colleges, and corporate partners.</text>
+  <rect x="72" y="505" width="320" height="48" rx="24" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.18)"/>
+  <text x="98" y="536" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#C8F36B">One Community. Five Pathways.</text>
+</svg>

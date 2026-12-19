@@ -11,6 +11,8 @@ export type InitiativeCategory =
   | "Entrepreneurship & Execution"
   | "Community, Wellbeing & Global";
 
+export type EngagementStyle = "drop-in" | "structured" | "hands-on";
+
 export interface Initiative {
   id: string;
   slug: string;
@@ -21,7 +23,7 @@ export interface Initiative {
   audience: Audience[];
   benefits: string[];
   format: string;
-  commitment: "low" | "medium" | "high";
+  engagementStyle: EngagementStyle;
   goals: NavigatorGoal[];
   officialUrl?: string;
   highlight?: boolean;
@@ -35,7 +37,7 @@ export type OpportunityCategory =
   | "Volunteering"
   | "Entrepreneurship";
 
-export type OpportunityStatus = "open" | "upcoming" | "historical";
+export type OpportunityStatus = "active" | "upcoming" | "completed";
 
 export interface Opportunity {
   id: string;
@@ -48,7 +50,8 @@ export interface Opportunity {
   dateNote?: string;
   initiativeSlug?: string;
   applicationUrl?: string;
-  sourceNote: string;
+  sourceLabel: string;
+  sourceUrl?: string;
 }
 
 export interface AudiencePathway {
@@ -77,7 +80,12 @@ export interface FAQItem {
   category: string;
 }
 
-export type NavigatorProfile = "student" | "professional" | "founder" | "college";
+export type NavigatorProfile =
+  | "student"
+  | "professional"
+  | "founder"
+  | "college"
+  | "company";
 
 export type NavigatorGoal =
   | "speaking"
@@ -85,12 +93,11 @@ export type NavigatorGoal =
   | "startup"
   | "projects"
   | "community"
-  | "leadership";
-
-export type NavigatorAvailability = "low" | "medium" | "high";
+  | "leadership"
+  | "brand-partnership";
 
 export interface NavigatorRecommendation {
   initiative: Initiative;
   score: number;
-  reason: string;
+  reasons: string[];
 }

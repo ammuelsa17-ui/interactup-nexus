@@ -61,7 +61,16 @@ export function Footer() {
               connecting students, young professionals, colleges, brands, and
               founders through 13 specialized ecosystems.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-2.5">
+              <a
+                href={OFFICIAL_LINKS.whatsappCommunity}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#C8F36B] px-4 py-1.5 text-xs font-semibold text-[#101828] transition-colors hover:bg-[#B7E554]"
+              >
+                Join Official Community
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
               <a
                 href={OFFICIAL_LINKS.website}
                 target="_blank"

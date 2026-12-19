@@ -1,6 +1,6 @@
 import { INITIATIVES } from "@/data/initiatives";
 import {
-  NavigatorAvailability,
+  EngagementStyle,
   NavigatorGoal,
   NavigatorProfile,
   NavigatorRecommendation,
@@ -11,125 +11,159 @@ export const NAVIGATOR_OPTIONS = {
     {
       id: "student" as NavigatorProfile,
       label: "Student",
-      description: "Currently studying and looking to build skills, confidence, or project proof.",
+      description:
+        "Exploring skills, speaking confidence, competitions, or live projects.",
     },
     {
       id: "professional" as NavigatorProfile,
       label: "Young Professional",
-      description: "Working or transitioning early in your career and expanding your network.",
+      description:
+        "Expanding cross-industry network, mentorship, and career presence.",
     },
     {
       id: "founder" as NavigatorProfile,
       label: "Founder / Builder",
-      description: "Exploring a startup idea, building products, or sharpening a pitch.",
+      description:
+        "Co-creating business blueprints, refining pitches, or finding collaborators.",
     },
     {
       id: "college" as NavigatorProfile,
-      label: "Campus Leader / College",
-      description: "Bringing speaking, competitions, or live projects to your campus.",
+      label: "College / Campus Leader",
+      description:
+        "Bringing chapters, speaking showcases, or student projects to campus.",
+    },
+    {
+      id: "company" as NavigatorProfile,
+      label: "Corporate / Brand Partner",
+      description:
+        "Partnering on mystery audits, asset/stock audits, youth research, or activations.",
     },
   ],
   goals: [
     {
       id: "speaking" as NavigatorGoal,
       label: "Public speaking & fluency",
-      description: "Speak clearly in interviews, debates, and on stage.",
+      description: "JAM, debates, storytelling, and stage confidence.",
     },
     {
       id: "career" as NavigatorGoal,
       label: "Career & personal brand",
-      description: "Build industry perspective and a credible LinkedIn presence.",
+      description: "LinkedIn positioning, Mind Nutrients, and peer referrals.",
     },
     {
       id: "startup" as NavigatorGoal,
       label: "Entrepreneurship & ventures",
-      description: "Turn ideas into structured blueprints and pitch with confidence.",
+      description: "Blueprint Syndicate co-creation and startup check-ins.",
     },
     {
       id: "projects" as NavigatorGoal,
       label: "Live projects & execution",
-      description: "Work on audits, research, and real-world team deliverables.",
+      description: "Applied field audits, research, and team deliverables.",
     },
     {
       id: "community" as NavigatorGoal,
-      label: "Meaningful community",
-      description: "Find supportive peers, wellbeing circles, or global dialogue.",
+      label: "Community & global dialogue",
+      description: "Connect Circles, wellbeing, and cross-border cohorts.",
     },
     {
       id: "leadership" as NavigatorGoal,
-      label: "Leadership & impact",
-      description: "Coordinate campus initiatives, drives, or peer learning groups.",
+      label: "Leadership & social impact",
+      description: "Campus chapters, peer mentoring, and volunteering drives.",
+    },
+    {
+      id: "brand-partnership" as NavigatorGoal,
+      label: "Brand & campus partnerships",
+      description: "Youth insights, audits, activations, and talent outreach.",
     },
   ],
-  availability: [
+  styles: [
     {
-      id: "low" as NavigatorAvailability,
-      label: "1–2 hours / week",
-      description: "Lightweight sessions or weekend habits.",
+      id: "drop-in" as EngagementStyle,
+      label: "Light & flexible entry",
+      description:
+        "Start with approachable circles, weekend sessions, or networking meetups.",
     },
     {
-      id: "medium" as NavigatorAvailability,
-      label: "3–5 hours / week",
-      description: "Regular cohorts, debates, or campus activities.",
+      id: "structured" as EngagementStyle,
+      label: "Structured cohorts & forums",
+      description:
+        "Join guided debates, small-group teach-backs, or campus chapters.",
     },
     {
-      id: "high" as NavigatorAvailability,
-      label: "6+ hours / week",
-      description: "Deep project sprints, audits, or startup execution.",
+      id: "hands-on" as EngagementStyle,
+      label: "Applied projects & co-creation",
+      description:
+        "Collaborate directly on live audits, venture blueprints, or outreach drives.",
     },
   ],
 };
 
+const GOAL_LABELS: Record<NavigatorGoal, string> = {
+  speaking: "public speaking and fluency",
+  career: "career growth and personal branding",
+  startup: "entrepreneurship and venture building",
+  projects: "applied live projects and execution",
+  community: "community connection and global dialogue",
+  leadership: "leadership and social impact",
+  "brand-partnership": "brand, audit, and campus partnerships",
+};
+
+const PROFILE_LABELS: Record<NavigatorProfile, string> = {
+  student: "students",
+  professional: "young professionals",
+  founder: "founders and builders",
+  college: "colleges and campus leaders",
+  company: "corporate and brand partners",
+};
+
 /**
  * Deterministic rule-based matching engine (no AI API required).
+ * Uses only verified audience, goal, and engagement-format tags —
+ * no unverified weekly hour assumptions.
  */
 export function getRecommendations(
   profile: NavigatorProfile,
   goal: NavigatorGoal,
-  availability: NavigatorAvailability
+  style: EngagementStyle
 ): NavigatorRecommendation[] {
   const scored = INITIATIVES.map((initiative) => {
     let score = 0;
     const reasons: string[] = [];
 
     if (initiative.audience.includes(profile)) {
-      score += 4;
-      reasons.push(`designed for ${profile === "college" ? "campus leaders" : `${profile}s`}`);
+      score += 5;
+      reasons.push(`Built for ${PROFILE_LABELS[profile]}`);
     }
 
     if (initiative.goals.includes(goal)) {
-      score += 5;
-      reasons.push(`aligned with ${goal} growth`);
+      score += 6;
+      reasons.push(`Directly supports ${GOAL_LABELS[goal]}`);
     }
 
-    if (initiative.commitment === availability) {
+    if (initiative.engagementStyle === style) {
       score += 3;
-      reasons.push(`fits your weekly commitment`);
+      reasons.push(`Matches your preferred format (${initiative.format})`);
     } else if (
-      (availability === "medium" && initiative.commitment === "low") ||
-      (availability === "high" && initiative.commitment === "medium")
+      (style === "structured" && initiative.engagementStyle === "drop-in") ||
+      (style === "hands-on" && initiative.engagementStyle === "structured")
     ) {
       score += 1;
-      reasons.push(`manageable alongside your schedule`);
     }
 
     if (initiative.highlight) {
       score += 0.5;
     }
 
-    const reasonText =
-      reasons.length > 0
-        ? `Recommended because it is ${reasons.slice(0, 2).join(" and ")}.`
-        : "A strong foundational option across the InteractUp ecosystem.";
+    if (reasons.length === 0) {
+      reasons.push("Foundational initiative inside the InteractUp ecosystem");
+    }
 
     return {
       initiative,
       score,
-      reason: reasonText,
+      reasons,
     };
   });
 
-  return scored
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 3);
+  return scored.sort((a, b) => b.score - a.score).slice(0, 3);
 }

@@ -1,21 +1,23 @@
 export const OFFICIAL_LINKS = {
   website: "https://interactup.in",
   speakerBooth: "https://interactup.in/booth",
-  whatsappLabel: "Official WhatsApp Channel",
+  whatsappCommunity: "https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0",
+  whatsappLabel: "Join Official Community",
   instagram: "https://www.instagram.com/interactup.in/",
   linkedin: "https://www.linkedin.com/company/interactup/",
-  contactEmail: "hello@interactup.in",
 } as const;
 
 export const SITE_META = {
   name: "InteractUp Nexus",
   tagline: "Youth opportunity, leadership, and collaboration platform",
   description:
-    "Connect students, young professionals, colleges, corporate partners, and founders through InteractUp's 13 specialized ecosystems.",
+    "Connect students, young professionals, founders, colleges, and corporate partners through InteractUp's 13 specialized ecosystems.",
   disclaimer:
     "Community metrics reflect figures reported on InteractUp's official channels and are not independently audited.",
+  contactDisclaimer:
+    "InteractUp coordinates onboarding and enquiries primarily via its official website and public WhatsApp community. Direct email addresses should be confirmed with the organizers.",
   roundNote:
-    "Public-facing Round 1 prototype. Member management and master-admin portals remain separate authenticated systems.",
+    "Public-facing platform. Member management and master-admin portals remain separate authenticated systems.",
 } as const;
 
 export const INITIATIVE_CATEGORIES = [
@@ -39,5 +41,5 @@ export const AUDIENCE_LABELS: Record<string, string> = {
   professional: "Professionals",
   founder: "Founders",
   college: "Colleges",
-  company: "Companies",
+  company: "Corporate & Brand Partners",
 };

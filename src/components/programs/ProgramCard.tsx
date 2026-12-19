@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Clock } from "lucide-react";
+import { ArrowRight, Layers } from "lucide-react";
 import { Initiative } from "@/types";
 import { Badge } from "@/components/ui/Badge";
 import { AUDIENCE_LABELS } from "@/lib/constants";
@@ -8,22 +8,22 @@ interface ProgramCardProps {
   initiative: Initiative;
 }
 
-const COMMITMENT_LABELS: Record<Initiative["commitment"], string> = {
-  low: "1–2 hrs/wk",
-  medium: "3–5 hrs/wk",
-  high: "6+ hrs/wk",
+const STYLE_LABELS: Record<Initiative["engagementStyle"], string> = {
+  "drop-in": "Flexible entry",
+  structured: "Structured cohort",
+  "hands-on": "Applied execution",
 };
 
 export function ProgramCard({ initiative }: ProgramCardProps) {
   return (
     <article className="card-interactive flex h-full flex-col rounded-[20px] border border-[#E4E7EC] bg-white p-6 hover:border-[#7167E8]/50">
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-2">
         <Badge variant="violet" className="text-[11px]">
           {initiative.category}
         </Badge>
-        <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-[#667085]">
-          <Clock className="h-3.5 w-3.5" />
-          {COMMITMENT_LABELS[initiative.commitment]}
+        <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-medium text-[#667085]">
+          <Layers className="h-3.5 w-3.5" />
+          {STYLE_LABELS[initiative.engagementStyle]}
         </span>
       </div>
 
@@ -46,7 +46,7 @@ export function ProgramCard({ initiative }: ProgramCardProps) {
         ))}
       </div>
 
-      <div className="mt-6 flex items-center justify-between border-t border-[#E4E7EC] pt-4">
+      <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#E4E7EC] pt-4">
         <Link
           href={`/programs/${initiative.slug}`}
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#101828] transition-colors hover:text-[#7167E8]"
@@ -54,7 +54,9 @@ export function ProgramCard({ initiative }: ProgramCardProps) {
           Learn more
           <ArrowRight className="h-4 w-4" />
         </Link>
-        <span className="text-xs text-[#667085]">{initiative.format}</span>
+        <span className="truncate text-right text-xs text-[#667085]">
+          {initiative.format}
+        </span>
       </div>
     </article>
   );

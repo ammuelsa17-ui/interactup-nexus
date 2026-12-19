@@ -160,8 +160,17 @@ export function Header() {
                 Open Speaker Booth
                 <ArrowUpRight className="h-4 w-4" />
               </Button>
-              <Button href="/contact" variant="primary" size="md">
-                Get Involved
+              <Button
+                href={OFFICIAL_LINKS.whatsappCommunity}
+                external
+                variant="primary"
+                size="md"
+              >
+                Join Official Community
+                <ArrowUpRight className="h-4 w-4" />
+              </Button>
+              <Button href="/contact" variant="outlineLight" size="md">
+                Get Involved / Partner
               </Button>
             </div>
           </Container>

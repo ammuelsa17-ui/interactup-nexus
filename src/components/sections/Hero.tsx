@@ -42,14 +42,25 @@ export function Hero() {
                 Explore Opportunities
                 <ArrowRight className="h-4 w-4" />
               </Button>
-              <Button href="/#navigator" variant="outlineLight" size="lg">
-                Discover Your Path
+              <Button
+                href={OFFICIAL_LINKS.whatsappCommunity}
+                external
+                variant="outlineLight"
+                size="lg"
+              >
+                Join Official Community
+                <ArrowUpRight className="h-4 w-4" />
               </Button>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-400">
-              <span>• Organization-reported: 6,000+ members</span>
-              <span>• 45+ campus reach</span>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-400">
+              <Link
+                href="/#navigator"
+                className="inline-flex items-center gap-1 font-medium text-white underline-offset-4 hover:text-[#C8F36B] hover:underline"
+              >
+                Discover your path (3-step Navigator)
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
               <a
                 href={OFFICIAL_LINKS.speakerBooth}
                 target="_blank"
@@ -59,6 +70,7 @@ export function Hero() {
                 Try 30-sec Speaker Booth
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
+              <span>• Organization-reported: 6,000+ members • 45+ campuses</span>
             </div>
           </div>
 
