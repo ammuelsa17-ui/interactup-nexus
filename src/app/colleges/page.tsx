@@ -1,43 +1,17 @@
-import { ArrowRight, GraduationCap, Trophy, Briefcase, Users } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProgramCard } from "@/components/programs/ProgramCard";
+import { CollegeBenefitsExplorer } from "@/components/colleges/CollegeBenefitsExplorer";
 import { INITIATIVES } from "@/data/initiatives";
 
 export const metadata = {
   title: "For Colleges & Institutions",
   description:
-    "Partner with InteractUp for campus chapters, competitions, live campus projects, and student readiness pathways.",
+    "Explore seven college partnership benefits: competitions, R&D integration, live projects, internships, international delegation exposure, immersion programs, and partner-disclosed perks.",
 };
-
-const COLLEGE_PILLARS = [
-  {
-    icon: Users,
-    title: "Campus Chapters",
-    description:
-      "Establish structured InteractUp student circles that nurture peer accountability, communication, and leadership across departments.",
-  },
-  {
-    icon: Trophy,
-    title: "Competitions & Showcases",
-    description:
-      "Co-host InspireTalk sessions, debates, and speaking showcases designed to elevate student confidence and stage readiness.",
-  },
-  {
-    icon: Briefcase,
-    title: "Campus Live Projects",
-    description:
-      "Connect student teams to applied execution sprints, field audits, and youth research collaborations.",
-  },
-  {
-    icon: GraduationCap,
-    title: "Internship Pathways",
-    description:
-      "Support career preparedness through LinkedIn branding clinics, fluency practice, and industry-facing peer exposure.",
-  },
-];
 
 export default function CollegesPage() {
   const collegeInitiatives = INITIATIVES.filter((i) =>
@@ -46,7 +20,7 @@ export default function CollegesPage() {
 
   return (
     <>
-      <section className="bg-[#101828] bg-grid-dark py-16 text-white sm:py-20">
+      <section className="bg-[#101828] bg-grid-dark bg-grain py-16 text-white sm:py-20">
         <Container>
           <Badge variant="dark" className="border-white/15 bg-white/5 text-[#C8F36B]">
             Institutional Portal
@@ -55,8 +29,10 @@ export default function CollegesPage() {
             Bring structured youth leadership and live exposure to your campus
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-            Partner with InteractUp across campus chapters, speaking showcases,
-            applied student projects, and career-readiness ecosystems.
+            Explore seven institutional partnership benefits spanning campus
+            competitions, research integration, live projects, internships,
+            international exposure, immersion programs, and partner-disclosed
+            benefits.
           </p>
           <div className="mt-8 flex flex-wrap gap-3.5">
             <Button href="/contact" variant="primary" size="lg">
@@ -73,29 +49,12 @@ export default function CollegesPage() {
       <section className="border-b border-[#E4E7EC] bg-white py-16 sm:py-20">
         <Container>
           <SectionHeading
-            eyebrow="Institutional Benefits"
-            title="Four ways campuses collaborate with InteractUp"
+            eyebrow="Seven Partnership Benefits"
+            title="Interactive campus collaboration timeline"
+            description="Select any benefit below to inspect how institutions collaborate with InteractUp across the academic year."
           />
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {COLLEGE_PILLARS.map((pillar) => {
-              const Icon = pillar.icon;
-              return (
-                <div
-                  key={pillar.title}
-                  className="rounded-[18px] border border-[#E4E7EC] bg-[#F6F7F2] p-6"
-                >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[#7167E8] border border-[#E4E7EC]">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <h2 className="mt-5 text-lg font-semibold text-[#101828]">
-                    {pillar.title}
-                  </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#667085]">
-                    {pillar.description}
-                  </p>
-                </div>
-              );
-            })}
+          <div className="mt-10">
+            <CollegeBenefitsExplorer />
           </div>
         </Container>
       </section>

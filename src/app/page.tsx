@@ -1,4 +1,5 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Sparkles, Rocket, Users } from "lucide-react";
+import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Hero } from "@/components/sections/Hero";
@@ -17,6 +18,71 @@ export default function HomePage() {
       <Hero />
       <ImpactStats />
       <EcosystemSection />
+
+      {/* Phase 3 Experiences Strip */}
+      <section className="border-b border-[#E4E7EC] bg-white py-14 sm:py-16">
+        <Container>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+            <Link
+              href="/experience-lab"
+              className="card-interactive group flex h-full flex-col rounded-[20px] border border-[#E4E7EC] bg-[#F6F7F2] p-6 hover:border-[#101828]"
+            >
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#101828] text-[#C8F36B]">
+                <Sparkles className="h-5 w-5" />
+              </span>
+              <h2 className="mt-4 text-lg font-semibold text-[#101828]">
+                Nexus Experience Lab
+              </h2>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-[#667085]">
+                Speaker Booth speaking tips, LinkedIn Career Studio, and the
+                interactive Growth Journey Simulator demo.
+              </p>
+              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#101828] group-hover:text-[#7167E8]">
+                Open Lab <ArrowRight className="h-4 w-4" />
+              </span>
+            </Link>
+
+            <Link
+              href="/launchpad"
+              className="card-interactive group flex h-full flex-col rounded-[20px] border border-[#E4E7EC] bg-[#F6F7F2] p-6 hover:border-[#101828]"
+            >
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#7167E8] text-white">
+                <Rocket className="h-5 w-5" />
+              </span>
+              <h2 className="mt-4 text-lg font-semibold text-[#101828]">
+                Startup &amp; Learning Hub
+              </h2>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-[#667085]">
+                Startup Launchpad pitch form, Mind Nutrients cohort application,
+                and invite-only Blueprint Syndicate clarity.
+              </p>
+              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#101828] group-hover:text-[#7167E8]">
+                Visit Launchpad <ArrowRight className="h-4 w-4" />
+              </span>
+            </Link>
+
+            <Link
+              href="/community"
+              className="card-interactive group flex h-full flex-col rounded-[20px] border border-[#E4E7EC] bg-[#F6F7F2] p-6 hover:border-[#101828]"
+            >
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#C8F36B] text-[#101828]">
+                <Users className="h-5 w-5" />
+              </span>
+              <h2 className="mt-4 text-lg font-semibold text-[#101828]">
+                Community Showcase
+              </h2>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-[#667085]">
+                Explore verified workshops, debates, Connect Circles, and
+                networking formats without fabricated stock photos.
+              </p>
+              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#101828] group-hover:text-[#7167E8]">
+                Explore Showcase <ArrowRight className="h-4 w-4" />
+              </span>
+            </Link>
+          </div>
+        </Container>
+      </section>
+
       <FeaturedPrograms />
 
       {/* Interactive Nexus Navigator Section */}

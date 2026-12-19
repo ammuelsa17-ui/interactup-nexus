@@ -55,10 +55,17 @@ export function Hero() {
 
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-400">
               <Link
-                href="/#navigator"
+                href="/experience-lab"
                 className="inline-flex items-center gap-1 font-medium text-white underline-offset-4 hover:text-[#C8F36B] hover:underline"
               >
-                Discover your path (3-step Navigator)
+                Open Experience Lab
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                href="/launchpad"
+                className="inline-flex items-center gap-1 font-medium text-white underline-offset-4 hover:text-[#C8F36B] hover:underline"
+              >
+                Startup &amp; Learning Hub
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <a

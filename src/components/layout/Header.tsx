@@ -12,11 +12,11 @@ import { OFFICIAL_LINKS } from "@/lib/constants";
 const NAV_LINKS = [
   { href: "/explore", label: "Explore" },
   { href: "/programs", label: "Programs" },
-  { href: "/students", label: "Students" },
+  { href: "/experience-lab", label: "Experience Lab" },
+  { href: "/launchpad", label: "Launchpad" },
+  { href: "/community", label: "Community" },
   { href: "/colleges", label: "Colleges" },
   { href: "/partners", label: "Partners" },
-  { href: "/impact", label: "Impact" },
-  { href: "/about", label: "About" },
 ];
 
 export function Header() {

@@ -9,8 +9,9 @@ const FOOTER_COLUMNS = [
     links: [
       { label: "Opportunity Explorer", href: "/explore" },
       { label: "All 13 Programs", href: "/programs" },
-      { label: "Nexus Navigator", href: "/#navigator" },
-      { label: "Speaker Booth", href: OFFICIAL_LINKS.speakerBooth, external: true },
+      { label: "Experience Lab", href: "/experience-lab" },
+      { label: "Startup & Learning Hub", href: "/launchpad" },
+      { label: "Community Showcase", href: "/community" },
     ],
   },
   {
@@ -20,6 +21,7 @@ const FOOTER_COLUMNS = [
       { label: "Professionals", href: "/professionals" },
       { label: "Founders", href: "/founders" },
       { label: "Colleges", href: "/colleges" },
+      { label: "Speaker Booth", href: OFFICIAL_LINKS.speakerBooth, external: true },
     ],
   },
   {
@@ -29,6 +31,7 @@ const FOOTER_COLUMNS = [
       { label: "Community Impact", href: "/impact" },
       { label: "About InteractUp", href: "/about" },
       { label: "Contact & Enquiry", href: "/contact" },
+      { label: "Nexus Navigator", href: "/#navigator" },
     ],
   },
 ];

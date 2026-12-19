@@ -1,13 +1,15 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Search, X, ChevronDown, ArrowRight } from "lucide-react";
+import { ArrowRight, Bookmark, ChevronDown, Search, X } from "lucide-react";
 import { OPPORTUNITIES } from "@/data/opportunities";
 import { AUDIENCE_LABELS, OPPORTUNITY_TYPES } from "@/lib/constants";
 import { filterOpportunities } from "@/lib/filters";
 import { OpportunityCard } from "@/components/explore/OpportunityCard";
 import { cn } from "@/lib/utils";
+
+const STORAGE_KEY = "interactup-nexus-saved-opportunities-v1";
 
 const STATUS_TABS = [
   { id: "all", label: "All listings" },
@@ -21,25 +23,66 @@ export function ExploreClient() {
   const [type, setType] = useState("all");
   const [audience, setAudience] = useState("all");
   const [status, setStatus] = useState("all");
+  const [savedOnly, setSavedOnly] = useState(false);
+  const [savedIds, setSavedIds] = useState<string[]>([]);
 
-  const filtered = useMemo(
-    () => filterOpportunities(OPPORTUNITIES, query, type, audience, status),
-    [query, type, audience, status]
-  );
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          setSavedIds(parsed.filter((x): x is string => typeof x === "string"));
+        }
+      }
+    } catch {
+      // Ignore storage errors (private mode / disabled storage)
+    }
+  }, []);
+
+  function toggleSave(id: string) {
+    setSavedIds((prev) => {
+      const next = prev.includes(id)
+        ? prev.filter((item) => item !== id)
+        : [...prev, id];
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage write errors
+      }
+      return next;
+    });
+  }
+
+  const filtered = useMemo(() => {
+    const base = filterOpportunities(
+      OPPORTUNITIES,
+      query,
+      type,
+      audience,
+      status
+    );
+    return savedOnly ? base.filter((o) => savedIds.includes(o.id)) : base;
+  }, [query, type, audience, status, savedOnly, savedIds]);
 
   const hasFilters =
-    query !== "" || type !== "all" || audience !== "all" || status !== "all";
+    query !== "" ||
+    type !== "all" ||
+    audience !== "all" ||
+    status !== "all" ||
+    savedOnly;
 
   function clearAll() {
     setQuery("");
     setType("all");
     setAudience("all");
     setStatus("all");
+    setSavedOnly(false);
   }
 
   return (
     <div>
-      {/* Quick status tabs separating Active, Upcoming, and Completed */}
+      {/* Quick status tabs + Saved toggle */}
       <div
         className="mb-5 flex flex-wrap items-center gap-2"
         role="tablist"
@@ -50,16 +93,19 @@ export function ExploreClient() {
             tab.id === "all"
               ? OPPORTUNITIES.length
               : OPPORTUNITIES.filter((o) => o.status === tab.id).length;
-          const active = status === tab.id;
+          const active = status === tab.id && !savedOnly;
           return (
             <button
               key={tab.id}
               type="button"
               role="tab"
               aria-selected={active}
-              onClick={() => setStatus(tab.id)}
+              onClick={() => {
+                setSavedOnly(false);
+                setStatus(tab.id);
+              }}
               className={cn(
-                "rounded-full border px-4 py-2 text-xs font-semibold transition-colors",
+                "min-h-[40px] rounded-full border px-4 text-xs font-semibold transition-colors",
                 active
                   ? "border-[#101828] bg-[#101828] text-white"
                   : "border-[#E4E7EC] bg-white text-[#101828] hover:border-[#101828]"
@@ -69,6 +115,24 @@ export function ExploreClient() {
             </button>
           );
         })}
+
+        <button
+          type="button"
+          aria-pressed={savedOnly}
+          onClick={() => setSavedOnly((prev) => !prev)}
+          className={cn(
+            "inline-flex min-h-[40px] items-center gap-1.5 rounded-full border px-4 text-xs font-semibold transition-colors",
+            savedOnly
+              ? "border-[#101828] bg-[#C8F36B] text-[#101828]"
+              : "border-[#E4E7EC] bg-white text-[#101828] hover:border-[#101828]"
+          )}
+        >
+          <Bookmark
+            className="h-3.5 w-3.5"
+            fill={savedOnly ? "currentColor" : "none"}
+          />
+          Saved ({savedIds.length})
+        </button>
 
         <Link
           href="/programs"
@@ -171,7 +235,7 @@ export function ExploreClient() {
             type="button"
             onClick={() => setType("all")}
             className={cn(
-              "rounded-full px-4 py-2 text-xs font-semibold transition-colors",
+              "min-h-[38px] rounded-full px-4 text-xs font-semibold transition-colors",
               type === "all"
                 ? "bg-[#101828] text-white"
                 : "bg-[#F6F7F2] text-[#101828] hover:bg-[#E4E7EC]"
@@ -185,7 +249,7 @@ export function ExploreClient() {
               type="button"
               onClick={() => setType(oppType)}
               className={cn(
-                "rounded-full px-4 py-2 text-xs font-semibold transition-colors",
+                "min-h-[38px] rounded-full px-4 text-xs font-semibold transition-colors",
                 type === oppType
                   ? "bg-[#101828] text-white"
                   : "bg-[#F6F7F2] text-[#101828] hover:bg-[#E4E7EC]"
@@ -208,27 +272,37 @@ export function ExploreClient() {
 
       {/* Transparency note */}
       <p className="mt-4 text-xs text-[#667085]">
-        Content honesty note: Only verified official destinations and sources
-        are listed. Deadlines are shown only when officially confirmed — no
-        fictional active registrations.
+        Saved opportunities stay privately in your browser (localStorage) — no
+        account or sign-in required. Only verified official sources and
+        destinations are listed.
       </p>
 
       {/* Opportunity Grid */}
       {filtered.length > 0 ? (
         <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((opp) => (
-            <OpportunityCard key={opp.id} opportunity={opp} />
+            <OpportunityCard
+              key={opp.id}
+              opportunity={opp}
+              saved={savedIds.includes(opp.id)}
+              onToggleSave={toggleSave}
+            />
           ))}
         </div>
       ) : (
-        <div className="mt-8 rounded-[20px] border border-dashed border-[#E4E7EC] bg-white px-6 py-16 text-center">
+        <div
+          role="status"
+          className="mt-8 rounded-[20px] border border-dashed border-[#E4E7EC] bg-white px-6 py-16 text-center"
+        >
           <p className="text-lg font-semibold text-[#101828]">
-            No opportunities match your current filters
+            {savedOnly && savedIds.length === 0
+              ? "You haven't saved any opportunities yet"
+              : "No opportunities match your current filters"}
           </p>
           <p className="mx-auto mt-2 max-w-md text-sm text-[#667085]">
-            Some categories (such as standalone internships) are announced per
-            cycle rather than kept open year-round. Reset filters or browse all
-            13 core programs.
+            {savedOnly && savedIds.length === 0
+              ? "Tap the bookmark icon on any opportunity card to keep it handy in this browser — no login needed."
+              : "Some categories (such as standalone internships) are announced per cycle rather than kept open year-round. Reset filters or browse all 13 core programs."}
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <button
@@ -236,7 +310,9 @@ export function ExploreClient() {
               onClick={clearAll}
               className="inline-flex h-11 items-center rounded-[12px] bg-[#C8F36B] px-5 text-sm font-semibold text-[#101828] hover:bg-[#B7E554]"
             >
-              Reset all filters
+              {savedOnly && savedIds.length === 0
+                ? "Browse all listings"
+                : "Reset all filters"}
             </button>
             <Link
               href="/programs"

@@ -5,6 +5,8 @@ export const OFFICIAL_LINKS = {
   whatsappLabel: "Join Official Community",
   instagram: "https://www.instagram.com/interactup.in/",
   linkedin: "https://www.linkedin.com/company/interactup/",
+  startupPitchForm: "https://forms.gle/HYiU5XBBmQqhFTzx6",
+  mindNutrientsForm: "https://forms.gle/HPDf9FKAobU9k91t7",
 } as const;
 
 export const SITE_META = {

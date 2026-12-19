@@ -1,11 +1,25 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Calendar, Compass, Users } from "lucide-react";
+import {
+  ArrowUpRight,
+  Bookmark,
+  Calendar,
+  Check,
+  Compass,
+  Share2,
+  Users,
+} from "lucide-react";
 import { Opportunity } from "@/types";
 import { Badge } from "@/components/ui/Badge";
 import { AUDIENCE_LABELS } from "@/lib/constants";
+import { cn } from "@/lib/utils";
 
 interface OpportunityCardProps {
   opportunity: Opportunity;
+  saved?: boolean;
+  onToggleSave?: (id: string) => void;
 }
 
 const STATUS_CONFIG: Record<
@@ -17,14 +31,86 @@ const STATUS_CONFIG: Record<
   completed: { label: "Completed / Past", variant: "outline" },
 };
 
-export function OpportunityCard({ opportunity }: OpportunityCardProps) {
+export function OpportunityCard({
+  opportunity,
+  saved = false,
+  onToggleSave,
+}: OpportunityCardProps) {
   const status = STATUS_CONFIG[opportunity.status];
+  const [sharedState, setSharedState] = useState<"idle" | "copied">("idle");
+
+  async function handleShare() {
+    const shareUrl =
+      opportunity.applicationUrl ||
+      opportunity.sourceUrl ||
+      (typeof window !== "undefined" ? window.location.href : "");
+    const shareData = {
+      title: opportunity.title,
+      text: `${opportunity.title} — ${opportunity.description}`,
+      url: shareUrl,
+    };
+
+    try {
+      if (typeof navigator !== "undefined" && navigator.share) {
+        await navigator.share(shareData);
+        return;
+      }
+      if (typeof navigator !== "undefined" && navigator.clipboard) {
+        await navigator.clipboard.writeText(shareUrl);
+        setSharedState("copied");
+        setTimeout(() => setSharedState("idle"), 2000);
+      }
+    } catch {
+      // User cancelled share dialog or clipboard unavailable
+    }
+  }
 
   return (
     <article className="card-interactive flex h-full flex-col rounded-[20px] border border-[#E4E7EC] bg-white p-6 hover:border-[#7167E8]/50">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <Badge variant="dark">{opportunity.type}</Badge>
-        <Badge variant={status.variant}>{status.label}</Badge>
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge variant="dark">{opportunity.type}</Badge>
+          <Badge variant={status.variant}>{status.label}</Badge>
+        </div>
+
+        {/* Bookmark & Share controls (no sign-in required) */}
+        <div className="flex items-center gap-1.5">
+          {onToggleSave && (
+            <button
+              type="button"
+              onClick={() => onToggleSave(opportunity.id)}
+              aria-pressed={saved}
+              aria-label={
+                saved
+                  ? `Remove ${opportunity.title} from saved`
+                  : `Save ${opportunity.title}`
+              }
+              className={cn(
+                "inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-colors",
+                saved
+                  ? "border-[#101828] bg-[#C8F36B] text-[#101828]"
+                  : "border-[#E4E7EC] bg-[#F6F7F2] text-[#667085] hover:border-[#101828] hover:text-[#101828]"
+              )}
+            >
+              <Bookmark
+                className="h-4 w-4"
+                fill={saved ? "currentColor" : "none"}
+              />
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={handleShare}
+            aria-label={`Share ${opportunity.title}`}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E4E7EC] bg-[#F6F7F2] text-[#667085] transition-colors hover:border-[#101828] hover:text-[#101828]"
+          >
+            {sharedState === "copied" ? (
+              <Check className="h-4 w-4 text-emerald-600" />
+            ) : (
+              <Share2 className="h-4 w-4" />
+            )}
+          </button>
+        </div>
       </div>
 
       <h3 className="mt-4 text-lg font-semibold leading-snug text-[#101828]">
@@ -86,7 +172,7 @@ export function OpportunityCard({ opportunity }: OpportunityCardProps) {
             href={opportunity.applicationUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-10 items-center gap-1.5 rounded-[10px] bg-[#C8F36B] px-4 text-xs font-semibold text-[#101828] transition-colors hover:bg-[#B7E554]"
+            className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[10px] bg-[#C8F36B] px-4 text-xs font-semibold text-[#101828] transition-colors hover:bg-[#B7E554]"
           >
             Open official link
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -98,21 +184,33 @@ export function OpportunityCard({ opportunity }: OpportunityCardProps) {
         ) : (
           <Link
             href="/contact"
-            className="inline-flex h-10 items-center gap-1.5 rounded-[10px] border border-[#E4E7EC] bg-[#F6F7F2] px-4 text-xs font-semibold text-[#101828] transition-colors hover:border-[#101828]"
+            className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[10px] border border-[#E4E7EC] bg-[#F6F7F2] px-4 text-xs font-semibold text-[#101828] transition-colors hover:border-[#101828]"
           >
             Prepare enquiry
           </Link>
         )}
 
-        {opportunity.initiativeSlug && (
-          <Link
-            href={`/programs/${opportunity.initiativeSlug}`}
-            className="text-xs font-medium text-[#7167E8] hover:underline"
-          >
-            View program
-          </Link>
+        {saved ? (
+          <span className="text-[11px] font-semibold text-[#101828]">
+            Saved locally
+          </span>
+        ) : (
+          opportunity.initiativeSlug && (
+            <Link
+              href={`/programs/${opportunity.initiativeSlug}`}
+              className="text-xs font-medium text-[#7167E8] hover:underline"
+            >
+              View program
+            </Link>
+          )
         )}
       </div>
+
+      {sharedState === "copied" && (
+        <p role="status" className="mt-2 text-[11px] font-medium text-emerald-700">
+          Link copied to clipboard.
+        </p>
+      )}
     </article>
   );
 }
