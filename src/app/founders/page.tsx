@@ -1,11 +1,13 @@
 import { AudiencePageTemplate } from "@/components/sections/AudiencePageTemplate";
 import { INITIATIVES } from "@/data/initiatives";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "For Founders & Builders",
   description:
     "Find builders, refine startup blueprints, practice pitching, and collaborate inside InteractUp's entrepreneurship ecosystem.",
-};
+  path: "/founders",
+});
 
 export default function FoundersPage() {
   const founderInitiatives = INITIATIVES.filter((i) =>

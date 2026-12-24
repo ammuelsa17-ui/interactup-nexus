@@ -8,6 +8,7 @@ import { OfficialMediaSlot } from "@/components/ui/OfficialMediaSlot";
 import { EditorialVisual } from "@/components/ui/EditorialVisual";
 import { ALL_EVENT_ITEMS } from "@/data/institutional";
 import { OFFICIAL_MEDIA_PATHS, resolveOfficialImageEntry } from "@/lib/media";
+import { buildPageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return ALL_EVENT_ITEMS.map((item) => ({ slug: item.slug }));
@@ -21,7 +22,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const ev = ALL_EVENT_ITEMS.find((e) => e.slug === slug);
   if (!ev) return { title: "Event Not Found" };
-  return { title: ev.title, description: ev.summary };
+  return buildPageMetadata({
+    title: ev.title,
+    description: ev.summary,
+    path: `/events/${ev.slug}`,
+  });
 }
 
 export default async function EventDetailPage({

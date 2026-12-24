@@ -4,12 +4,14 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { CommunityGallery } from "@/components/community/CommunityGallery";
 import { OFFICIAL_LINKS } from "@/lib/constants";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Community Showcase",
   description:
     "Explore InteractUp's workshop, debate, community circle, and networking formats across the student and young-professional ecosystem.",
-};
+  path: "/community",
+});
 
 export default function CommunityPage() {
   return (

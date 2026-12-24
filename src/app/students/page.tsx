@@ -1,12 +1,14 @@
 import { AudiencePageTemplate } from "@/components/sections/AudiencePageTemplate";
 import { INITIATIVES } from "@/data/initiatives";
 import { OFFICIAL_LINKS } from "@/lib/constants";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "For Students",
   description:
     "Discover speaking circles, fluency sessions, live projects, and supportive peer communities for students.",
-};
+  path: "/students",
+});
 
 export default function StudentsPage() {
   const studentInitiatives = INITIATIVES.filter((i) =>

@@ -4,12 +4,14 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SITE_META } from "@/lib/constants";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "About InteractUp",
   description:
-    "Mission, vision, core values, frontend-first architecture, and product scope behind InteractUp's public platform.",
-};
+    "Mission, vision, core values, practical speaking formats, and transparency standards behind InteractUp's public platform.",
+  path: "/about",
+});
 
 const CORE_VALUES = [
   {

@@ -9,12 +9,14 @@ import {
   CASE_STUDY_TEMPLATE_FIELDS,
   CORPORATE_OPPORTUNITIES,
 } from "@/data/institutional";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Corporate & Brand Partnerships",
   description:
     "Explore mystery audits, fixed asset audits, stock audits, youth research, campus activations, brand collaborations, industry talks, and career initiatives with InteractUp.",
-};
+  path: "/partners",
+});
 
 const PARTNER_VALUE = [
   "Meaningful, structured student engagement beyond passive branding",

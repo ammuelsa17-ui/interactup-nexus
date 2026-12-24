@@ -11,12 +11,14 @@ import {
 } from "@/data/institutional";
 import { OFFICIAL_MEDIA_PATHS, resolveOfficialImageEntry } from "@/lib/media";
 import { OFFICIAL_LINKS } from "@/lib/constants";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Events & Media Centre",
   description:
     "Editorial archive of InteractUp's documented competitions, leadership talks, workshops, and immersion formats.",
-};
+  path: "/events",
+});
 
 export default function EventsPage() {
   return (

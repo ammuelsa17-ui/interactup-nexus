@@ -1,11 +1,13 @@
 import { AudiencePageTemplate } from "@/components/sections/AudiencePageTemplate";
 import { INITIATIVES } from "@/data/initiatives";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "For Professionals",
   description:
     "Connect with young professionals, sharpen personal branding, and deepen industry perspective.",
-};
+  path: "/professionals",
+});
 
 export default function ProfessionalsPage() {
   const proInitiatives = INITIATIVES.filter((i) =>

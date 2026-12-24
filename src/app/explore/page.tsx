@@ -3,12 +3,14 @@ import { Badge } from "@/components/ui/Badge";
 import { ExploreClient } from "@/components/explore/ExploreClient";
 import { OFFICIAL_LINKS } from "@/lib/constants";
 import { ArrowUpRight } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Explore Opportunities",
   description:
     "Search and filter InteractUp opportunities across competitions, live projects, workshops, volunteering, and entrepreneurship.",
-};
+  path: "/explore",
+});
 
 export default function ExplorePage() {
   return (

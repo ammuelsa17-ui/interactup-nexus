@@ -1,12 +1,14 @@
 import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
 import { ProgramDirectory } from "@/components/programs/ProgramDirectory";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "All 13 Programs & Ecosystems",
   description:
     "Explore all 13 InteractUp initiatives grouped across Soft Skills & Leadership, Careers, Entrepreneurship & Execution, and Community.",
-};
+  path: "/programs",
+});
 
 export default function ProgramsPage() {
   return (

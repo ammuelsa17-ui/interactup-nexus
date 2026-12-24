@@ -10,12 +10,14 @@ import {
   IMPACT_REPORT_PRINCIPLES,
 } from "@/data/institutional";
 import { SITE_META } from "@/lib/constants";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Community Impact & Methodology",
   description:
     "Organization-reported community metrics, three outcome pillars, measurement definitions, and credibility disclosures for InteractUp.",
-};
+  path: "/impact",
+});
 
 const IMPACT_THEMES = [
   {

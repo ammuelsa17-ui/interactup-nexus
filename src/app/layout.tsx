@@ -3,16 +3,12 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SITE_META } from "@/lib/constants";
+import { getConfiguredSiteUrl } from "@/lib/seo";
 
-const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+const configuredSiteUrl = getConfiguredSiteUrl();
 
 export const metadata: Metadata = {
-  ...(configuredSiteUrl
-    ? {
-        metadataBase: new URL(configuredSiteUrl),
-        alternates: { canonical: "/" },
-      }
-    : {}),
+  ...(configuredSiteUrl ? { metadataBase: new URL(configuredSiteUrl) } : {}),
   title: {
     default: `${SITE_META.name} — Building Confident Communicators & Future Leaders`,
     template: `%s | ${SITE_META.name}`,

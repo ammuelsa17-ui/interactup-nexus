@@ -4,12 +4,14 @@ import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
 import { OFFICIAL_LINKS, SITE_META } from "@/lib/constants";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Contact & Enquiries",
   description:
     "Separate contact pathways for students, colleges, corporate partners, and general enquiries at InteractUp.",
-};
+  path: "/contact",
+});
 
 const PATHWAYS = [
   {

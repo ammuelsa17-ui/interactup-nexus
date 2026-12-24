@@ -4,12 +4,14 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { GOVERNANCE_ROLES } from "@/data/institutional";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Leadership & Community Structure",
   description:
     "Overview of InteractUp's national coordination, initiative stewards, and campus chapter leadership structure.",
-};
+  path: "/leadership",
+});
 
 export default function LeadershipPage() {
   return (

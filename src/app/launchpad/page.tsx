@@ -11,12 +11,14 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { OFFICIAL_LINKS } from "@/lib/constants";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Startup & Learning Hub",
   description:
     "Explore InteractUp's Startup Launchpad pitch form, Mind Nutrients learning cohort application, and co-founder collaboration tracks.",
-};
+  path: "/launchpad",
+});
 
 export default function LaunchpadPage() {
   return (

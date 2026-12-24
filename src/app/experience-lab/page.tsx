@@ -6,12 +6,14 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CareerStudio } from "@/components/experience-lab/CareerStudio";
 import { GrowthSimulator } from "@/components/experience-lab/GrowthSimulator";
 import { OFFICIAL_LINKS } from "@/lib/constants";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Nexus Experience Lab",
   description:
     "Practice with InteractUp's official 30-second Speaker Booth, draft LinkedIn achievements in Career Studio, and explore the Growth Journey Simulator demo.",
-};
+  path: "/experience-lab",
+});
 
 const SPEAKING_TIPS = [
   {

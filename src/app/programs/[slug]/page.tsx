@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/Button";
 import { ProgramCard } from "@/components/programs/ProgramCard";
 import { getInitiativeBySlug, INITIATIVES } from "@/data/initiatives";
 import { AUDIENCE_LABELS, OFFICIAL_LINKS } from "@/lib/constants";
+import { buildPageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return INITIATIVES.map((item) => ({ slug: item.slug }));
@@ -29,10 +30,11 @@ export async function generateMetadata({
   if (!initiative) {
     return { title: "Program Not Found" };
   }
-  return {
+  return buildPageMetadata({
     title: initiative.title,
     description: initiative.shortTagline,
-  };
+    path: `/programs/${initiative.slug}`,
+  });
 }
 
 const STYLE_LABELS = {

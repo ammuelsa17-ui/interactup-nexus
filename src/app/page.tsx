@@ -21,6 +21,9 @@ import {
 } from "@/data/institutional";
 import { OFFICIAL_LINKS } from "@/lib/constants";
 import { OFFICIAL_MEDIA_PATHS, resolveOfficialImageEntry } from "@/lib/media";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata = buildPageMetadata({ path: "/" });
 
 export default function HomePage() {
   const featuredEvent = EVENTS_MEDIA_ITEMS[0];

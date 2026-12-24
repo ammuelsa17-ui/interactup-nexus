@@ -13,12 +13,14 @@ import {
   COLLEGE_RESPONSIBILITIES,
   COLLEGE_VALUE_PILLARS,
 } from "@/data/institutional";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "College & University Partnerships",
   description:
     "Why establish an InteractUp campus chapter: student development, career readiness, practical learning, institutional benefits, proposed chapter support, campus-ready ecosystems, and enquiry form.",
-};
+  path: "/colleges",
+});
 
 export default function CollegesPage() {
   const collegeInitiatives = INITIATIVES.filter((i) =>

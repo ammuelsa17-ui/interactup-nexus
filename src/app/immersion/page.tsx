@@ -8,12 +8,14 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { IMMERSION_ARENAS, IMMERSION_STAGES } from "@/data/institutional";
 import { OFFICIAL_LINKS } from "@/lib/constants";
 import { OFFICIAL_MEDIA_PATHS } from "@/lib/media";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "University Immersion Programme",
   description:
     "Applied simulations, facilitated debriefs, 360° behavioral observation, and faculty insights tailored for universities and colleges.",
-};
+  path: "/immersion",
+});
 
 export default function ImmersionPage() {
   return (
