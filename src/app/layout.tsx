@@ -4,8 +4,10 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SITE_META } from "@/lib/constants";
 
+const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://interactup-nexus-tau.vercel.app"),
+  ...(configuredSiteUrl ? { metadataBase: new URL(configuredSiteUrl) } : {}),
   title: {
     default: `${SITE_META.name} — Building Confident Communicators & Future Leaders`,
     template: `%s | ${SITE_META.name}`,

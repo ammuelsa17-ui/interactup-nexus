@@ -23,9 +23,9 @@ export default function LeadershipPage() {
             Organisational structure and campus leadership
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#525B56] sm:text-lg">
-            Outlining how national coordination, initiative leads, and campus
-            chapters connect—without publishing unapproved names, biographies,
-            or photographs.
+            Outlining how national coordination, initiative stewards, and campus
+            chapters connect across InteractUp&apos;s programmes and partner
+            institutions.
           </p>
         </Container>
       </section>
@@ -35,7 +35,7 @@ export default function LeadershipPage() {
           <SectionHeading
             eyebrow="Three-Tier Coordination"
             title="How leadership operates across InteractUp"
-            description="Individual headshots, biographies, and governance terms will be added upon formal leadership sign-off."
+            description="Structured peer coordination connecting national direction, programme stewardship, and campus-level execution."
           />
 
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -64,18 +64,13 @@ export default function LeadershipPage() {
           </div>
 
           <div className="mt-12 rounded-lg border border-[#E2DDD3] bg-[#F8F6F1] p-7">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8C5C14]">
-              Profile Readiness Standard
-            </p>
-            <h3 className="mt-1.5 font-serif text-xl font-semibold text-[#1A3C34]">
-              Verified leadership profiles &amp; consent-cleared headshots
+            <h3 className="font-serif text-xl font-semibold text-[#1A3C34]">
+              Coordinate a campus chapter or connect with InteractUp
             </h3>
             <p className="mt-2 max-w-2xl text-sm text-[#525B56]">
-              Individual Founder and National Core Committee profiles will be
-              published once verified role titles, approved biographies, and
-              consent-cleared photographs are supplied by InteractUp leadership.
-              Reach out via the institutional enquiry flow or official WhatsApp
-              community to connect with current coordinators.
+              Reach out through the institutional enquiry flow or join the
+              official WhatsApp community to connect with active programme
+              coordinators.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Button href="/colleges#chapter-enquiry" variant="primary" size="md">

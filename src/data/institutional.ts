@@ -72,7 +72,7 @@ export const COLLEGE_VALUE_PILLARS = [
     code: "B",
     title: "Career Readiness",
     items: [
-      "CV review & positioning (confirm cycle)",
+      "CV review & career positioning",
       "Mock interviews & articulation reps",
       "Public speaking & executive presence",
       "Business & consulting challenges",
@@ -438,8 +438,8 @@ export const ALL_EVENT_ITEMS: EventArchiveEntry[] = [
 
 export const IMPACT_METHODOLOGY = [
   {
-    metric: `${REPORTED_FIGURES.communityMembers.toLocaleString("en-IN")}+ Community Members`,
-    status: "Organization-reported",
+    metric: "Community Membership",
+    status: "Under reconciliation",
     context: REPORTED_FIGURES.communityMembersNote,
   },
   {
@@ -483,21 +483,21 @@ export const GOVERNANCE_ROLES = [
     title: "Executive & Core Committee Structure",
     description:
       "InteractUp's public site references a National Core Committee Directory overseeing ecosystem coordination, programme standards, and institutional outreach.",
-    status: "Approved names, photos & biographies pending",
+    status: "National stewardship & ecosystem standards",
   },
   {
     tier: "Initiative Leads",
     title: "Programme & Track Stewards",
     description:
       "Dedicated coordinators supporting individual initiatives across speaking, fluency, careers, startups, live projects, social outreach, and international dialogues.",
-    status: "Approved roster pending",
+    status: "Cross-initiative coordination",
   },
   {
     tier: "Campus Leadership",
     title: "College Chapter Coordinators",
     description:
       "Student leaders nominated at partner colleges to schedule activities, coordinate participation, and interface with national leadership.",
-    status: "Confirmed per partner campus",
+    status: "Campus chapter execution",
   },
 ] as const;
 
@@ -555,30 +555,30 @@ export const COLLEGE_RESPONSIBILITIES = [
   },
 ] as const;
 
-export const ANNUAL_IMPACT_FRAMEWORK = [
+export const IMPACT_REPORT_PRINCIPLES = [
   {
-    section: "Methodology",
-    detail: "Counting rules for active vs. cumulative community members, campuses, and events.",
-    status: "Definition pending",
+    section: "Counting Definitions",
+    detail:
+      "Distinguishing cumulative event participants, active community members, and partner campus chapters.",
   },
   {
-    section: "Reporting Period",
-    detail: "Explicit academic or calendar year cutoff dates for every published figure.",
-    status: "Period pending",
+    section: "Timebound Reporting",
+    detail:
+      "Every published figure is paired with its reporting scope and last reviewed date.",
   },
   {
-    section: "Sample Sizes",
-    detail: "Participant counts and survey response denominators backing any outcome percentages.",
-    status: "Data pending",
+    section: "Sample Transparency",
+    detail:
+      "Survey outcomes are published only alongside respondent counts and collection dates.",
   },
   {
-    section: "Participation Metrics",
-    detail: "Verified attendance across speaking showcases, audits, and University Immersion cohorts.",
-    status: "Awaiting records",
+    section: "Programmatic Records",
+    detail:
+      "Tracking participation across speaking showcases, career workshops, and University Immersion cohorts.",
   },
   {
     section: "Verified Outcomes",
-    detail: "Audited institutional feedback, partner deliverables, and documented student progress.",
-    status: "Awaiting review",
+    detail:
+      "Sharing institutional feedback and project deliverables only with partner confirmation.",
   },
 ] as const;

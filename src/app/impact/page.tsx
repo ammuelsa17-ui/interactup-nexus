@@ -5,9 +5,9 @@ import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { IMPACT_METRICS } from "@/data/impact";
 import {
-  ANNUAL_IMPACT_FRAMEWORK,
   EXCLUDED_CLAIMS,
   IMPACT_METHODOLOGY,
+  IMPACT_REPORT_PRINCIPLES,
 } from "@/data/institutional";
 import { SITE_META } from "@/lib/constants";
 
@@ -60,7 +60,7 @@ export default function ImpactPage() {
       {/* RESTORED: Original 4 visual IMPACT_METRICS cards */}
       <section className="border-b border-[#E2DDD3] bg-white py-14 sm:py-16">
         <Container>
-          <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
             {IMPACT_METRICS.map((metric) => (
               <div
                 key={metric.id}
@@ -167,19 +167,18 @@ export default function ImpactPage() {
 
           <div className="mt-10 rounded-lg border border-[#E2DDD3] bg-white p-6 sm:p-8">
             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8C5C14]">
-              Publication Framework
+              Reporting Standards
             </p>
             <h3 className="mt-1.5 font-serif text-xl font-semibold text-[#1A3C34]">
-              Annual Impact Report Structure
+              How InteractUp documents and publishes impact
             </h3>
             <p className="mt-2 max-w-3xl text-sm text-[#525B56]">
-              Approved annual reports will be published here only after
-              methodology, reporting period, sample sizes, participation
-              records, and verified outcomes are supplied by InteractUp
-              leadership.
+              Every public metric follows five reporting principles so partner
+              colleges, student leaders, and corporate collaborators can review
+              context alongside reach.
             </p>
             <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-              {ANNUAL_IMPACT_FRAMEWORK.map((item) => (
+              {IMPACT_REPORT_PRINCIPLES.map((item) => (
                 <div
                   key={item.section}
                   className="rounded border border-[#E2DDD3] bg-[#F8F6F1] p-4"
@@ -187,11 +186,8 @@ export default function ImpactPage() {
                   <p className="text-xs font-semibold text-[#1A3C34]">
                     {item.section}
                   </p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-[#525B56]">
+                  <p className="mt-1.5 text-[11px] leading-relaxed text-[#525B56]">
                     {item.detail}
-                  </p>
-                  <p className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-[#8C5C14]">
-                    {item.status}
                   </p>
                 </div>
               ))}

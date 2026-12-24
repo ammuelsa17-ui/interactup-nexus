@@ -6,9 +6,9 @@ export function ImpactStats() {
   return (
     <section className="border-y border-[#E2DDD3] bg-white py-14 sm:py-16">
       <Container>
-        <div className="grid grid-cols-2 gap-8 divide-[#E2DDD3] lg:grid-cols-4 lg:divide-x">
+        <div className="grid grid-cols-1 gap-8 divide-[#E2DDD3] sm:grid-cols-3 sm:divide-x">
           {IMPACT_METRICS.map((metric) => (
-            <div key={metric.id} className="flex flex-col lg:px-6 lg:first:pl-0 lg:last:pr-0">
+            <div key={metric.id} className="flex flex-col sm:px-6 sm:first:pl-0 sm:last:pr-0">
               <span className="font-serif text-3xl font-bold tracking-tight text-[#1A3C34] sm:text-4xl lg:text-5xl">
                 {metric.value.toLocaleString("en-IN")}
                 <span className="text-[#C98A2E]">{metric.suffix}</span>

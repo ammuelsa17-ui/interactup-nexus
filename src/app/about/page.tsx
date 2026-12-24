@@ -1,4 +1,4 @@
-import { ArrowRight, Compass, Layers, ShieldCheck, Cpu } from "lucide-react";
+import { ArrowRight, Compass, Layers, ShieldCheck, Mic } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -76,16 +76,16 @@ export default function AboutPage() {
               </p>
             </div>
 
-            {/* RESTORED original Frontend-First Architecture card */}
+            {/* Verified organisational differentiator */}
             <div className="rounded-lg border border-[#E2DDD3] bg-[#F8F6F1] p-7">
-              <Cpu className="h-6 w-6 text-[#1A3C34]" />
+              <Mic className="h-6 w-6 text-[#1A3C34]" />
               <h2 className="mt-4 font-serif text-xl font-semibold text-[#1A3C34]">
-                Frontend-First Architecture
+                Structured Speaking &amp; Peer Practice
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-[#525B56]">
-                Built with Next.js App Router, TypeScript, and Tailwind CSS
-                using typed local content and deterministic rule-based matching
-                — zero unnecessary API latency or database sprawl.
+                From 30-second Speaker Booth prompts to debates, Mock Press,
+                and Leadership Talks, participants build confidence through
+                regular guided practice alongside peers.
               </p>
             </div>
 

@@ -79,9 +79,8 @@ export default function HomePage() {
                 </p>
                 <p>
                   Every published figure is transparently attributed as
-                  organization-reported, and conflicting public membership
-                  counts (4,500+ / 6,000+ / 6,500+) remain flagged for canonical
-                  confirmation.
+                  organization-reported, and membership totals remain withheld
+                  until one canonical definition is published.
                 </p>
                 <div className="flex flex-wrap gap-3 pt-1">
                   <Button href="/about" variant="secondary" size="md">

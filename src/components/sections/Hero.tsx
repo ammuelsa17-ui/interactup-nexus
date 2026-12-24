@@ -167,17 +167,15 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Masthead-ruled 4-column organization-reported KPI ticker */}
-        <div className="mt-12 grid grid-cols-2 gap-6 border-t border-[#C9C3B6] pt-7 lg:grid-cols-4 lg:gap-0">
+        {/* Masthead-ruled 3-column organization-reported KPI ticker */}
+        <div className="mt-12 grid grid-cols-1 gap-6 border-t border-[#C9C3B6] pt-7 sm:grid-cols-3 sm:gap-0">
           {IMPACT_METRICS.map((metric, idx) => (
             <div
               key={metric.id}
               className={
                 idx === 0
                   ? "min-w-0"
-                  : idx === 2
-                    ? "min-w-0 lg:border-l lg:border-[#E2DDD3] lg:pl-6"
-                    : "min-w-0 border-l border-[#E2DDD3] pl-5 lg:pl-6"
+                  : "min-w-0 border-t border-[#E2DDD3] pt-4 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0"
               }
             >
               <p className="font-serif text-3xl font-bold leading-none tracking-tight text-[#1A3C34] sm:text-[38px]">

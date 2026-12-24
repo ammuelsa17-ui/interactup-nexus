@@ -72,23 +72,16 @@ const WHEEL_NODES: WheelNode[] = [
 
 const IMPACT_BARS = [
   {
-    label: "Community Members",
-    value: `${REPORTED_FIGURES.communityMembers.toLocaleString("en-IN")}+`,
-    width: "92%",
-    barClass: "bg-[#1A3C34]",
-    note: "Organization-reported on interactup.in (4,500+ / 6,500+ also cited — canonical figure pending).",
-  },
-  {
     label: "Speaking & Debate Showcases",
     value: `${REPORTED_FIGURES.speakingShowcases}+`,
-    width: "74%",
+    width: "84%",
     barClass: "bg-[#C98A2E]",
     note: "Organization-reported cumulative speaking & debate forums.",
   },
   {
     label: "Campus Reach",
     value: `${REPORTED_FIGURES.campusReach}+`,
-    width: "58%",
+    width: "64%",
     barClass: "bg-[#1A3C34]",
     note: "Organization-reported reach; does not imply signed MOUs at every campus.",
   },

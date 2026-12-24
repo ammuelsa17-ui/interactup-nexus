@@ -246,55 +246,24 @@ export default function EventsPage() {
               );
             })}
           </div>
-        </Container>
-      </section>
 
-      {/* Official Video Showcase & Intake Readiness */}
-      <section className="border-t border-[#E2DDD3] bg-white py-14 sm:py-16">
-        <Container>
-          <div className="rounded-lg border border-[#E2DDD3] bg-[#F8F6F1] p-6 sm:p-8">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C5C14]">
-              Video Archive Status
-            </p>
-            <h2 className="mt-2 font-serif text-2xl font-semibold text-[#1A3C34]">
-              Official Initiative &amp; Event Video Slots
-            </h2>
-            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#525B56]">
-              Event detail pages and the University Immersion page support
-              native MP4/WebM playback with poster frames. Zero official video
-              files are currently supplied; authentic recap clips and overview
-              reels will appear automatically once approved footage is added.
-            </p>
-            <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
-              {[
-                {
-                  slot: "Organisation Overview Reel",
-                  target: "Homepage / About / Partners",
-                },
-                {
-                  slot: "University Immersion Walkthrough",
-                  target: "/immersion",
-                },
-                {
-                  slot: "Speaking & Event Recap Clips",
-                  target: "/events/[slug]",
-                },
-              ].map((v) => (
-                <div
-                  key={v.slot}
-                  className="rounded border border-[#E2DDD3] bg-white p-4"
-                >
-                  <p className="text-xs font-semibold text-[#1A3C34]">
-                    {v.slot}
-                  </p>
-                  <p className="mt-1 text-[11px] text-[#525B56]">
-                    Target route: {v.target}
-                  </p>
-                  <p className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-[#8C5C14]">
-                    Awaiting official MP4/WebM
-                  </p>
-                </div>
-              ))}
+          {/* Official social channels strip */}
+          <div className="mt-12 flex flex-col gap-4 rounded-lg border border-[#E2DDD3] bg-white p-6 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-sm font-semibold text-[#1A3C34]">
+                Follow official event announcements
+              </p>
+              <p className="mt-1 text-xs text-[#525B56]">
+                Upcoming dates, speaker lineups, and live updates are published on InteractUp&apos;s official channels.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Button href={OFFICIAL_LINKS.instagram} variant="secondary" size="sm" external>
+                Instagram (@interactup)
+              </Button>
+              <Button href={OFFICIAL_LINKS.linkedin} variant="secondary" size="sm" external>
+                LinkedIn
+              </Button>
             </div>
           </div>
         </Container>

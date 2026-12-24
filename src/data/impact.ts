@@ -3,13 +3,6 @@ import { REPORTED_FIGURES } from "@/lib/constants";
 
 export const IMPACT_METRICS: ImpactMetric[] = [
   {
-    id: "metric-members",
-    value: REPORTED_FIGURES.communityMembers,
-    suffix: "+",
-    label: "Community members",
-    note: "Organization-reported figure",
-  },
-  {
     id: "metric-campuses",
     value: REPORTED_FIGURES.campusReach,
     suffix: "+",
@@ -64,22 +57,22 @@ export const PARTNER_CAPABILITIES = [
     id: "mystery-audits",
     title: "Mystery Audits",
     description:
-      "Structured, discreet youth-led field evaluations capturing customer experience, compliance, and service consistency across locations.",
-    tag: "Field Audit",
+      "Structured, discreet student-led field observations capturing customer experience and service consistency across locations, scoped per partner brief.",
+    tag: "Proposed Track",
   },
   {
     id: "fixed-asset-audits",
     title: "Fixed Asset Audits",
     description:
-      "Disciplined verification and tagging support for physical assets, organized through trained student teams and clear reporting templates.",
-    tag: "Verification",
+      "Proposed physical asset verification and tagging support organized through briefed student teams using partner-defined checklists.",
+    tag: "Proposed Track",
   },
   {
     id: "stock-audits",
     title: "Stock Audits",
     description:
-      "Systematic inventory checks designed to help brands reconcile stock accuracy and flag discrepancies quickly.",
-    tag: "Operations",
+      "Proposed inventory check support structured around partner-defined reconciliation protocols and issue logging.",
+    tag: "Proposed Track",
   },
   {
     id: "youth-research",
@@ -128,9 +121,9 @@ export const FAQ_ITEMS: FAQItem[] = [
   },
   {
     id: "faq-metrics",
-    question: "Are the 6,000+ members and 45+ campus figures independently verified?",
+    question: "Are the 45+ campus and 120+ showcase figures independently verified?",
     answer:
-      "Those figures come from InteractUp's official public website and are clearly labeled as organization-reported metrics rather than independently audited statistics.",
+      "Those figures come from InteractUp's official public website and are clearly labeled as organization-reported metrics rather than independently audited statistics. Overall membership counts remain withheld until one canonical definition is published.",
     category: "Transparency",
   },
   {

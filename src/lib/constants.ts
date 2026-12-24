@@ -33,9 +33,8 @@ export const OFFICIAL_LOGO_CONFIG: {
  * Never independently certify or invent numbers.
  */
 export const REPORTED_FIGURES = {
-  communityMembers: 6000,
   communityMembersNote:
-    "Publicly stated on interactup.in. Note: Separate recruitment listings also cite 4,500+ and 6,500+ — leadership should publish one canonical figure with a clear definition (total registered vs. active).",
+    "Public InteractUp listings have previously cited differing membership counts; this figure is intentionally withheld until InteractUp leadership publishes one canonical count and definition.",
   campusReach: 45,
   campusReachNote:
     "Publicly stated on interactup.in. Does not imply formal signed MOUs at every campus unless verified separately.",
