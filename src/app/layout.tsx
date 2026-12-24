@@ -7,7 +7,12 @@ import { SITE_META } from "@/lib/constants";
 const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
 
 export const metadata: Metadata = {
-  ...(configuredSiteUrl ? { metadataBase: new URL(configuredSiteUrl) } : {}),
+  ...(configuredSiteUrl
+    ? {
+        metadataBase: new URL(configuredSiteUrl),
+        alternates: { canonical: "/" },
+      }
+    : {}),
   title: {
     default: `${SITE_META.name} — Building Confident Communicators & Future Leaders`,
     template: `%s | ${SITE_META.name}`,

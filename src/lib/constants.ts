@@ -37,10 +37,10 @@ export const REPORTED_FIGURES = {
     "Public InteractUp listings have previously cited differing membership counts; this figure is intentionally withheld until InteractUp leadership publishes one canonical count and definition.",
   campusReach: 45,
   campusReachNote:
-    "Publicly stated on interactup.in. Does not imply formal signed MOUs at every campus unless verified separately.",
+    "Publicly stated on interactup.in; counting definition (campus outreach vs. formal signed MOUs) and reporting period await leadership confirmation.",
   speakingShowcases: 120,
   speakingShowcasesNote:
-    "Publicly stated across InteractUp's overview representing cumulative speaking and debate forums.",
+    "Publicly stated across InteractUp's overview; exact counting definition and reporting period await leadership confirmation.",
   specializedInitiatives: 13,
   specializedInitiativesNote:
     "All 13 named initiatives currently published by InteractUp are preserved and documented in this platform.",

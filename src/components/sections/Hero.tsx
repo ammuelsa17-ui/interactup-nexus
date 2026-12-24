@@ -141,8 +141,8 @@ export function Hero() {
                   fit="auto"
                   tone="light"
                   src={OFFICIAL_MEDIA_PATHS.hero.main}
-                  alt="The Orator's Arena: Battle of Minds by InteractUp"
-                  label="Featured Campus / Speaking Moment"
+                  alt="Official event poster for The Orator's Arena: Battle of Minds by InteractUp"
+                  label="Official Orator's Arena Poster"
                   caption="Debates, speaking battles, and student-led forums across InteractUp."
                   className="rounded-[4px] bg-white"
                 />
