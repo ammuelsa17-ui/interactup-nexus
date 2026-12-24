@@ -4,7 +4,7 @@ import { HOW_IT_WORKS } from "@/data/impact";
 
 export function HowItWorks() {
   return (
-    <section className="border-y border-[#E4E7EC] bg-white bg-grid-light py-16 sm:py-20 lg:py-24">
+    <section className="border-y border-[#E2DDD3] bg-white bg-editorial-light py-16 sm:py-20 lg:py-24">
       <Container>
         <SectionHeading
           eyebrow="How It Works"
@@ -16,15 +16,15 @@ export function HowItWorks() {
           {HOW_IT_WORKS.map((item) => (
             <div
               key={item.step}
-              className="rounded-[18px] border border-[#E4E7EC] bg-[#F6F7F2] p-6"
+              className="rounded-[18px] border border-[#E2DDD3] bg-[#F8F6F1] p-6"
             >
-              <span className="inline-flex h-9 w-12 items-center justify-center rounded-lg bg-[#101828] text-xs font-bold text-[#C8F36B]">
+              <span className="inline-flex h-9 w-12 items-center justify-center rounded-lg border border-[#C98A2E]/40 bg-[#F7EFE1] text-xs font-bold text-[#8C5C14]">
                 {item.step}
               </span>
-              <h3 className="mt-5 text-lg font-semibold text-[#101828]">
+              <h3 className="mt-5 text-lg font-semibold text-[#1A3C34]">
                 {item.title}
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#667085]">
+              <p className="mt-2.5 text-sm leading-relaxed text-[#525B56]">
                 {item.description}
               </p>
             </div>

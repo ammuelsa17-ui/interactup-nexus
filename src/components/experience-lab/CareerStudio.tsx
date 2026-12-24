@@ -117,14 +117,14 @@ export function CareerStudio() {
   }
 
   return (
-    <div className="rounded-[24px] border border-[#E4E7EC] bg-white p-6 shadow-sm sm:p-8">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E4E7EC] pb-5">
+    <div className="rounded-[24px] border border-[#E2DDD3] bg-white p-6 shadow-sm sm:p-8">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E2DDD3] pb-5">
         <div>
           <Badge variant="violet">Career Studio • Client-Side Templates</Badge>
-          <h3 className="mt-3 text-2xl font-semibold tracking-tight text-[#101828]">
+          <h3 className="mt-3 text-2xl font-semibold tracking-tight text-[#1A3C34]">
             LinkedIn Achievement Content Generator
           </h3>
-          <p className="mt-1.5 max-w-xl text-sm text-[#667085]">
+          <p className="mt-1.5 max-w-xl text-sm text-[#525B56]">
             Turn something you genuinely built or practiced into a clean,
             editable LinkedIn draft using deterministic local templates — no AI
             API and no fabricated accomplishments.
@@ -134,7 +134,7 @@ export function CareerStudio() {
         <button
           type="button"
           onClick={handleReset}
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border border-[#E4E7EC] bg-[#F6F7F2] px-4 text-xs font-semibold text-[#101828] transition-colors hover:border-[#101828]"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border border-[#E2DDD3] bg-[#F8F6F1] px-4 text-xs font-semibold text-[#1A3C34] transition-colors hover:border-[#1A3C34]"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           Clear &amp; Reset
@@ -147,7 +147,7 @@ export function CareerStudio() {
           <div>
             <label
               htmlFor="studio-category"
-              className="mb-1.5 block text-sm font-medium text-[#101828]"
+              className="mb-1.5 block text-sm font-medium text-[#1A3C34]"
             >
               Achievement category
             </label>
@@ -157,7 +157,7 @@ export function CareerStudio() {
               onChange={(e) =>
                 setCategory(e.target.value as AchievementCategory)
               }
-              className="nexus-select rounded-[12px] border border-[#E4E7EC] bg-[#F6F7F2] text-sm font-medium text-[#101828] focus:border-[#7167E8] focus:bg-white focus:outline-none"
+              className="nexus-select rounded-[12px] border border-[#E2DDD3] bg-[#F8F6F1] text-sm font-medium text-[#1A3C34] focus:border-[#1A3C34] focus:bg-white focus:outline-none"
             >
               {CATEGORIES.map((item) => (
                 <option key={item} value={item}>
@@ -170,7 +170,7 @@ export function CareerStudio() {
           <div>
             <label
               htmlFor="studio-description"
-              className="mb-1.5 block text-sm font-medium text-[#101828]"
+              className="mb-1.5 block text-sm font-medium text-[#1A3C34]"
             >
               Your real achievement or learning{" "}
               <span className="text-red-600">*</span>
@@ -181,12 +181,12 @@ export function CareerStudio() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Example: Delivered my first impromptu 2-minute talk during a weekend fluency session and practiced structuring a clear opening and takeaway."
-              className="w-full rounded-[12px] border border-[#E4E7EC] bg-[#F6F7F2] p-4 text-sm text-[#101828] placeholder:text-[#667085] focus:border-[#7167E8] focus:bg-white focus:outline-none"
+              className="w-full rounded-[12px] border border-[#E2DDD3] bg-[#F8F6F1] p-4 text-sm text-[#1A3C34] placeholder:text-[#525B56] focus:border-[#1A3C34] focus:bg-white focus:outline-none"
             />
           </div>
 
           <div>
-            <p className="mb-2 text-sm font-medium text-[#101828]">Tone</p>
+            <p className="mb-2 text-sm font-medium text-[#1A3C34]">Tone</p>
             <div
               className="flex flex-wrap gap-2"
               role="radiogroup"
@@ -204,8 +204,8 @@ export function CareerStudio() {
                     className={cn(
                       "min-h-[44px] rounded-full border px-5 text-xs font-semibold transition-colors",
                       active
-                        ? "border-[#101828] bg-[#101828] text-white"
-                        : "border-[#E4E7EC] bg-[#F6F7F2] text-[#101828] hover:border-[#101828]"
+                        ? "border-[#1A3C34] bg-[#1A3C34] text-white"
+                        : "border-[#E2DDD3] bg-[#F8F6F1] text-[#1A3C34] hover:border-[#1A3C34]"
                     )}
                   >
                     {item}
@@ -241,7 +241,7 @@ export function CareerStudio() {
           <div className="mb-1.5 flex items-center justify-between gap-2">
             <label
               htmlFor="studio-output"
-              className="text-sm font-medium text-[#101828]"
+              className="text-sm font-medium text-[#1A3C34]"
             >
               Editable LinkedIn draft
             </label>
@@ -249,7 +249,7 @@ export function CareerStudio() {
               type="button"
               onClick={handleCopy}
               disabled={!output.trim()}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#E4E7EC] bg-[#F6F7F2] px-3 text-xs font-semibold text-[#101828] transition-colors hover:border-[#101828] disabled:cursor-not-allowed disabled:opacity-45"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#E2DDD3] bg-[#F8F6F1] px-3 text-xs font-semibold text-[#1A3C34] transition-colors hover:border-[#1A3C34] disabled:cursor-not-allowed disabled:opacity-45"
             >
               {copied ? (
                 <>
@@ -270,7 +270,7 @@ export function CareerStudio() {
             value={output}
             onChange={(e) => setOutput(e.target.value)}
             placeholder="Your generated LinkedIn draft will appear here. You can edit every line directly before copying."
-            className="w-full flex-1 rounded-[16px] border border-[#E4E7EC] bg-[#F6F7F2] p-4 font-sans text-sm leading-relaxed text-[#101828] placeholder:text-[#667085] focus:border-[#7167E8] focus:bg-white focus:outline-none"
+            className="w-full flex-1 rounded-[16px] border border-[#E2DDD3] bg-[#F8F6F1] p-4 font-sans text-sm leading-relaxed text-[#1A3C34] placeholder:text-[#525B56] focus:border-[#1A3C34] focus:bg-white focus:outline-none"
           />
         </div>
       </div>

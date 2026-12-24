@@ -1,33 +1,34 @@
 import { FAQItem, ImpactMetric } from "@/types";
+import { REPORTED_FIGURES } from "@/lib/constants";
 
 export const IMPACT_METRICS: ImpactMetric[] = [
   {
     id: "metric-members",
-    value: 6000,
+    value: REPORTED_FIGURES.communityMembers,
     suffix: "+",
     label: "Community members",
     note: "Organization-reported figure",
   },
   {
     id: "metric-campuses",
-    value: 45,
+    value: REPORTED_FIGURES.campusReach,
     suffix: "+",
     label: "Campus reach",
     note: "Organization-reported figure",
   },
   {
     id: "metric-showcases",
-    value: 120,
+    value: REPORTED_FIGURES.speakingShowcases,
     suffix: "+",
     label: "Speaking & debate showcases",
     note: "Organization-reported figure",
   },
   {
     id: "metric-ecosystems",
-    value: 13,
-    suffix: "+",
-    label: "Specialized ecosystems",
-    note: "Core initiatives preserved",
+    value: REPORTED_FIGURES.specializedInitiatives,
+    suffix: "",
+    label: "Specialized Initiatives",
+    note: "Verified in directory",
   },
 ];
 
@@ -106,9 +107,9 @@ export const PARTNER_CAPABILITIES = [
 export const FAQ_ITEMS: FAQItem[] = [
   {
     id: "faq-what-is",
-    question: "What is InteractUp Nexus?",
+    question: "What is this InteractUp platform?",
     answer:
-      "InteractUp Nexus is a unified public-facing digital experience organizing InteractUp's 13 specialized ecosystems for students, young professionals, founders, colleges, and corporate partners.",
+      "This unified public-facing InteractUp platform organizes InteractUp's 13 specialized initiatives for students, young professionals, founders, colleges, and corporate partners.",
     category: "General",
   },
   {
@@ -122,7 +123,7 @@ export const FAQ_ITEMS: FAQItem[] = [
     id: "faq-member-portal",
     question: "Is the internal member login or admin portal included here?",
     answer:
-      "No. InteractUp Nexus focuses strictly on public discovery, audience journeys, and partnership clarity. Member management and master-admin systems remain separate authenticated applications.",
+      "No. This public InteractUp platform focuses strictly on public discovery, audience journeys, and partnership clarity. Member management and master-admin systems remain separate authenticated applications.",
     category: "Platform",
   },
   {
@@ -136,14 +137,14 @@ export const FAQ_ITEMS: FAQItem[] = [
     id: "faq-colleges",
     question: "How do colleges and corporate brands start a partnership enquiry?",
     answer:
-      "Visit the Colleges or Partners page to review collaboration tracks, then use the Contact enquiry composer to copy a structured brief and share it via InteractUp's official website or public WhatsApp community.",
+      "Visit the Colleges or Brands page to use the dedicated institutional or corporate enquiry form, or open the Contact page to prepare a structured brief ready to share via official channels.",
     category: "Partnerships",
   },
   {
     id: "faq-booth",
     question: "Where do I access the 30-second Speaker Booth?",
     answer:
-      "Rather than rebuilding the existing tool unnecessarily, InteractUp Nexus links directly to the official Speaker Booth at interactup.in/booth.",
+      "Rather than rebuilding the existing tool unnecessarily, InteractUp links directly to the official Speaker Booth at interactup.in/booth.",
     category: "Tools",
   },
 ];

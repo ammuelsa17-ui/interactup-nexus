@@ -59,11 +59,11 @@ export default async function ProgramDetailPage({
 
   return (
     <>
-      <section className="bg-[#101828] bg-grid-dark py-14 text-white sm:py-16">
+      <section className="border-b border-[#E2DDD3] bg-[#F8F6F1] bg-editorial-light py-14 text-[#1A3C34] sm:py-16">
         <Container>
           <Link
             href="/programs"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-300 transition-colors hover:text-[#C8F36B]"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#525B56] transition-colors hover:text-[#1A3C34]"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to all 13 programs
@@ -71,15 +71,19 @@ export default async function ProgramDetailPage({
 
           <div className="mt-6 flex flex-wrap items-center gap-2.5">
             <Badge variant="lime">{initiative.category}</Badge>
-            <Badge variant="dark" className="border-white/20 bg-white/5 text-white">
-              {initiative.format}
-            </Badge>
+            <Badge variant="light">{initiative.format}</Badge>
+            {initiative.slug === "mind-nutrients" && (
+              <Badge variant="amber">Invite-only · Apply for Invitation</Badge>
+            )}
+            {initiative.slug === "blueprint-syndicate" && (
+              <Badge variant="amber">Invite-Only / Curated</Badge>
+            )}
           </div>
 
           <h1 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
             {initiative.title}
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#525B56] sm:text-lg">
             {initiative.shortTagline}
           </p>
         </Container>
@@ -90,30 +94,30 @@ export default async function ProgramDetailPage({
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             {/* Main column */}
             <div className="lg:col-span-8">
-              <div className="rounded-[22px] border border-[#E4E7EC] bg-white p-7 sm:p-8">
-                <h2 className="text-xl font-semibold text-[#101828]">
+              <div className="rounded-[22px] border border-[#E2DDD3] bg-white p-7 sm:p-8">
+                <h2 className="text-xl font-semibold text-[#1A3C34]">
                   About this initiative
                 </h2>
-                <p className="mt-3 text-base leading-relaxed text-[#667085]">
+                <p className="mt-3 text-base leading-relaxed text-[#525B56]">
                   {initiative.description}
                 </p>
 
-                <h3 className="mt-8 text-lg font-semibold text-[#101828]">
+                <h3 className="mt-8 text-lg font-semibold text-[#1A3C34]">
                   Key benefits & focus areas
                 </h3>
                 <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {initiative.benefits.map((benefit) => (
                     <li
                       key={benefit}
-                      className="flex items-start gap-2.5 rounded-xl border border-[#E4E7EC] bg-[#F6F7F2] p-4 text-sm text-[#101828]"
+                      className="flex items-start gap-2.5 rounded-xl border border-[#E2DDD3] bg-[#F8F6F1] p-4 text-sm text-[#1A3C34]"
                     >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#7167E8]" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1A3C34]" />
                       <span>{benefit}</span>
                     </li>
                   ))}
                 </ul>
 
-                <p className="mt-6 rounded-xl border border-[#E4E7EC] bg-[#F6F7F2] px-4 py-3 text-xs text-[#667085]">
+                <p className="mt-6 rounded-xl border border-[#E2DDD3] bg-[#F8F6F1] px-4 py-3 text-xs text-[#525B56]">
                   Schedule and cohort timing vary by cycle. Check InteractUp&apos;s
                   official public WhatsApp community or interactup.in for the
                   latest confirmed session updates.
@@ -123,41 +127,41 @@ export default async function ProgramDetailPage({
 
             {/* Sidebar metadata & CTA */}
             <aside className="lg:col-span-4">
-              <div className="sticky top-24 rounded-[22px] border border-[#E4E7EC] bg-white p-6">
-                <h2 className="text-base font-semibold text-[#101828]">
+              <div className="sticky top-24 rounded-[22px] border border-[#E2DDD3] bg-white p-6">
+                <h2 className="text-base font-semibold text-[#1A3C34]">
                   Quick overview
                 </h2>
 
                 <dl className="mt-5 space-y-4 text-sm">
                   <div className="flex items-start gap-3">
-                    <Layers className="mt-0.5 h-4 w-4 shrink-0 text-[#7167E8]" />
+                    <Layers className="mt-0.5 h-4 w-4 shrink-0 text-[#1A3C34]" />
                     <div>
-                      <dt className="text-xs text-[#667085]">Format</dt>
-                      <dd className="font-medium text-[#101828]">
+                      <dt className="text-xs text-[#525B56]">Format</dt>
+                      <dd className="font-medium text-[#1A3C34]">
                         {initiative.format}
                       </dd>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Compass className="mt-0.5 h-4 w-4 shrink-0 text-[#7167E8]" />
+                    <Compass className="mt-0.5 h-4 w-4 shrink-0 text-[#1A3C34]" />
                     <div>
-                      <dt className="text-xs text-[#667085]">
+                      <dt className="text-xs text-[#525B56]">
                         Engagement style
                       </dt>
-                      <dd className="font-medium text-[#101828]">
+                      <dd className="font-medium text-[#1A3C34]">
                         {STYLE_LABELS[initiative.engagementStyle]}
                       </dd>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Users className="mt-0.5 h-4 w-4 shrink-0 text-[#7167E8]" />
+                    <Users className="mt-0.5 h-4 w-4 shrink-0 text-[#1A3C34]" />
                     <div>
-                      <dt className="text-xs text-[#667085]">Best suited for</dt>
+                      <dt className="text-xs text-[#525B56]">Best suited for</dt>
                       <dd className="mt-1 flex flex-wrap gap-1.5">
                         {initiative.audience.map((aud) => (
                           <span
                             key={aud}
-                            className="rounded-md bg-[#F6F7F2] px-2.5 py-1 text-xs font-medium text-[#101828]"
+                            className="rounded-md bg-[#F8F6F1] px-2.5 py-1 text-xs font-medium text-[#1A3C34]"
                           >
                             {AUDIENCE_LABELS[aud] ?? aud}
                           </span>
@@ -167,7 +171,7 @@ export default async function ProgramDetailPage({
                   </div>
                 </dl>
 
-                <div className="mt-6 flex flex-col gap-3 border-t border-[#E4E7EC] pt-6">
+                <div className="mt-6 flex flex-col gap-3 border-t border-[#E2DDD3] pt-6">
                   <Button
                     href={OFFICIAL_LINKS.whatsappCommunity}
                     external
@@ -207,7 +211,7 @@ export default async function ProgramDetailPage({
           {/* Related initiatives */}
           {related.length > 0 && (
             <div className="mt-16">
-              <h2 className="text-2xl font-semibold tracking-tight text-[#101828]">
+              <h2 className="text-2xl font-semibold tracking-tight text-[#1A3C34]">
                 More in {initiative.category}
               </h2>
               <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">

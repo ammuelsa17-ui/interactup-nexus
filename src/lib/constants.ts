@@ -1,5 +1,6 @@
 export const OFFICIAL_LINKS = {
   website: "https://interactup.in",
+  immersion: "https://interactup.in/immersion.html",
   speakerBooth: "https://interactup.in/booth",
   whatsappCommunity: "https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0",
   whatsappLabel: "Join Official Community",
@@ -9,17 +10,55 @@ export const OFFICIAL_LINKS = {
   mindNutrientsForm: "https://forms.gle/HPDf9FKAobU9k91t7",
 } as const;
 
+/**
+ * Official logo asset configuration.
+ * Place the unaltered InteractUp logo at:
+ *   public/logo/interactup-logo.svg (preferred) OR public/logo/interactup-logo.png
+ * `npm run sync-assets` (and `dev`/`build`) auto-detects it into
+ * `src/data/available-assets.json`. Set `src` below only if you want to
+ * override the filename explicitly. Header and Footer preserve natural aspect
+ * ratio with zero cropping, recolouring, or distortion.
+ */
+export const OFFICIAL_LOGO_CONFIG: {
+  src: string | null;
+  alt: string;
+} = {
+  src: null,
+  alt: "InteractUp",
+};
+
+/**
+ * Single source of truth for organization-reported impact figures.
+ * Update values here after InteractUp leadership publishes canonical counts.
+ * Never independently certify or invent numbers.
+ */
+export const REPORTED_FIGURES = {
+  communityMembers: 6000,
+  communityMembersNote:
+    "Publicly stated on interactup.in. Note: Separate recruitment listings also cite 4,500+ and 6,500+ — leadership should publish one canonical figure with a clear definition (total registered vs. active).",
+  campusReach: 45,
+  campusReachNote:
+    "Publicly stated on interactup.in. Does not imply formal signed MOUs at every campus unless verified separately.",
+  speakingShowcases: 120,
+  speakingShowcasesNote:
+    "Publicly stated across InteractUp's overview representing cumulative speaking and debate forums.",
+  specializedInitiatives: 13,
+  specializedInitiativesNote:
+    "All 13 named initiatives currently published by InteractUp are preserved and documented in this platform.",
+  lastReviewed: "December 2026",
+} as const;
+
 export const SITE_META = {
-  name: "InteractUp Nexus",
-  tagline: "Youth opportunity, leadership, and collaboration platform",
+  name: "InteractUp",
+  tagline: "Building Confident Communicators. Developing Future Leaders.",
   description:
-    "Connect students, young professionals, founders, colleges, and corporate partners through InteractUp's 13 specialized ecosystems.",
+    "InteractUp connects students, colleges, young professionals, and organisations with structured communication, leadership, professional development, and applied learning initiatives.",
   disclaimer:
-    "Community metrics reflect figures reported on InteractUp's official channels and are not independently audited.",
+    "Published community figures are organization-reported on official InteractUp channels and are not independently audited.",
   contactDisclaimer:
-    "InteractUp coordinates onboarding and enquiries primarily via its official website and public WhatsApp community. Direct email addresses should be confirmed with the organizers.",
+    "InteractUp coordinates outreach primarily through its official website and public WhatsApp community. Direct institutional email addresses should be confirmed with InteractUp leadership.",
   roundNote:
-    "Public-facing platform. Member management and master-admin portals remain separate authenticated systems.",
+    "Public-facing proposal showcase. Internal member portals and admin systems remain separate authenticated applications.",
 } as const;
 
 export const INITIATIVE_CATEGORIES = [

@@ -38,12 +38,12 @@ export function ProgramDirectory() {
   return (
     <div>
       {/* Controls bar */}
-      <div className="rounded-[20px] border border-[#E4E7EC] bg-white p-5 sm:p-6">
+      <div className="rounded-[20px] border border-[#E2DDD3] bg-white p-5 sm:p-6">
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-center">
           {/* Search input */}
           <div className="relative lg:col-span-5">
             <Search
-              className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#667085]"
+              className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#525B56]"
               aria-hidden="true"
             />
             <input
@@ -52,14 +52,14 @@ export function ProgramDirectory() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search initiatives (e.g. speaking, startup, audits)..."
               aria-label="Search initiatives"
-              className="h-12 w-full rounded-[12px] border border-[#E4E7EC] bg-[#F6F7F2] pl-11 pr-10 text-sm text-[#101828] placeholder:text-[#667085] focus:border-[#7167E8] focus:bg-white focus:outline-none"
+              className="h-12 w-full rounded-[12px] border border-[#E2DDD3] bg-[#F8F6F1] pl-11 pr-10 text-sm text-[#1A3C34] placeholder:text-[#525B56] focus:border-[#1A3C34] focus:bg-white focus:outline-none"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery("")}
                 aria-label="Clear search query"
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#667085] hover:bg-[#E4E7EC] hover:text-[#101828]"
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#525B56] hover:bg-[#E2DDD3] hover:text-[#1A3C34]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -75,7 +75,7 @@ export function ProgramDirectory() {
               id="program-audience-filter"
               value={audience}
               onChange={(e) => setAudience(e.target.value)}
-              className="nexus-select rounded-[12px] border border-[#E4E7EC] bg-[#F6F7F2] text-sm font-medium text-[#101828] focus:border-[#7167E8] focus:bg-white focus:outline-none"
+              className="nexus-select rounded-[12px] border border-[#E2DDD3] bg-[#F8F6F1] text-sm font-medium text-[#1A3C34] focus:border-[#1A3C34] focus:bg-white focus:outline-none"
             >
               <option value="all">All audiences</option>
               {AUDIENCE_FILTER_OPTIONS.filter((a) => a !== "all").map((aud) => (
@@ -85,16 +85,16 @@ export function ProgramDirectory() {
               ))}
             </select>
             <ChevronDown
-              className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#667085]"
+              className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#525B56]"
               aria-hidden="true"
             />
           </div>
 
           {/* Count & Reset */}
           <div className="flex items-center justify-between lg:col-span-4 lg:justify-end lg:gap-4">
-            <p className="text-sm text-[#667085]">
+            <p className="text-sm text-[#525B56]">
               Showing{" "}
-              <strong className="font-semibold text-[#101828]">
+              <strong className="font-semibold text-[#1A3C34]">
                 {filtered.length}
               </strong>{" "}
               of {INITIATIVES.length} initiatives
@@ -103,7 +103,7 @@ export function ProgramDirectory() {
               <button
                 type="button"
                 onClick={clearAll}
-                className="text-xs font-semibold text-[#7167E8] hover:underline"
+                className="text-xs font-semibold text-[#1A3C34] hover:underline"
               >
                 Reset filters
               </button>
@@ -113,7 +113,7 @@ export function ProgramDirectory() {
 
         {/* Category pills */}
         <div
-          className="mt-4 flex flex-wrap gap-2 border-t border-[#E4E7EC] pt-4"
+          className="mt-4 flex flex-wrap gap-2 border-t border-[#E2DDD3] pt-4"
           role="group"
           aria-label="Filter by program category"
         >
@@ -123,8 +123,8 @@ export function ProgramDirectory() {
             className={cn(
               "rounded-full px-4 py-2 text-xs font-semibold transition-colors",
               category === "all"
-                ? "bg-[#101828] text-white"
-                : "bg-[#F6F7F2] text-[#101828] hover:bg-[#E4E7EC]"
+                ? "bg-[#1A3C34] text-white"
+                : "bg-[#F8F6F1] text-[#1A3C34] hover:bg-[#E2DDD3]"
             )}
           >
             All Categories ({INITIATIVES.length})
@@ -140,8 +140,8 @@ export function ProgramDirectory() {
                 className={cn(
                   "rounded-full px-4 py-2 text-xs font-semibold transition-colors",
                   active
-                    ? "bg-[#101828] text-white"
-                    : "bg-[#F6F7F2] text-[#101828] hover:bg-[#E4E7EC]"
+                    ? "bg-[#1A3C34] text-white"
+                    : "bg-[#F8F6F1] text-[#1A3C34] hover:bg-[#E2DDD3]"
                 )}
               >
                 {cat} ({count})
@@ -159,17 +159,17 @@ export function ProgramDirectory() {
           ))}
         </div>
       ) : (
-        <div className="mt-8 rounded-[20px] border border-dashed border-[#E4E7EC] bg-white px-6 py-16 text-center">
-          <p className="text-lg font-semibold text-[#101828]">
+        <div className="mt-8 rounded-[20px] border border-dashed border-[#E2DDD3] bg-white px-6 py-16 text-center">
+          <p className="text-lg font-semibold text-[#1A3C34]">
             No matching initiatives found
           </p>
-          <p className="mt-2 text-sm text-[#667085]">
+          <p className="mt-2 text-sm text-[#525B56]">
             Try clearing your search or selecting a broader category or audience.
           </p>
           <button
             type="button"
             onClick={clearAll}
-            className="mt-5 inline-flex h-11 items-center rounded-[12px] bg-[#C8F36B] px-5 text-sm font-semibold text-[#101828] hover:bg-[#B7E554]"
+            className="mt-5 inline-flex h-11 items-center rounded-[12px] bg-[#1A3C34] px-5 text-sm font-semibold text-white hover:bg-[#142F29]"
           >
             Clear all filters
           </button>

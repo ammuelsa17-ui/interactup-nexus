@@ -11,7 +11,7 @@ export function FAQ() {
   const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0]?.id ?? null);
 
   return (
-    <section className="py-16 sm:py-20 lg:py-24">
+    <section className="bg-white py-16 sm:py-20 lg:py-24">
       <Container>
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -28,7 +28,7 @@ export function FAQ() {
               return (
                 <div
                   key={item.id}
-                  className="overflow-hidden rounded-[16px] border border-[#E4E7EC] bg-white"
+                  className="overflow-hidden rounded-[16px] border border-[#E2DDD3] bg-white"
                 >
                   <button
                     type="button"
@@ -36,18 +36,18 @@ export function FAQ() {
                     aria-expanded={isOpen}
                     className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
                   >
-                    <span className="text-sm font-semibold text-[#101828] sm:text-base">
+                    <span className="text-sm font-semibold text-[#1A3C34] sm:text-base">
                       {item.question}
                     </span>
                     <ChevronDown
                       className={cn(
-                        "h-5 w-5 shrink-0 text-[#667085] transition-transform duration-200",
-                        isOpen && "rotate-180 text-[#7167E8]"
+                        "h-5 w-5 shrink-0 text-[#525B56] transition-transform duration-200",
+                        isOpen && "rotate-180 text-[#1A3C34]"
                       )}
                     />
                   </button>
                   {isOpen && (
-                    <div className="border-t border-[#E4E7EC] px-5 py-4 text-sm leading-relaxed text-[#667085]">
+                    <div className="border-t border-[#E2DDD3] px-5 py-4 text-sm leading-relaxed text-[#525B56]">
                       {item.answer}
                     </div>
                   )}

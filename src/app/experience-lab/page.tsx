@@ -34,15 +34,15 @@ const SPEAKING_TIPS = [
 export default function ExperienceLabPage() {
   return (
     <>
-      <section className="bg-[#101828] bg-grid-dark bg-grain py-16 text-white sm:py-20">
+      <section className="border-b border-[#E2DDD3] bg-[#F8F6F1] bg-editorial-light py-16 text-[#1A3C34] sm:py-20">
         <Container>
-          <Badge variant="dark" className="border-white/15 bg-white/5 text-[#C8F36B]">
+          <Badge variant="dark" className="border-[#C98A2E]/35 text-[#8C5C14]">
             Nexus Experience Lab
           </Badge>
           <h1 className="mt-5 max-w-3xl text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
             Practice speaking, shape your story, and map your growth
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#525B56] sm:text-lg">
             One interactive space linking InteractUp&apos;s official 30-second
             Speaker Booth with our client-side Career Studio and Growth Journey
             Simulator demonstration.
@@ -58,11 +58,11 @@ export default function ExperienceLabPage() {
               Open 30-sec Speaker Booth
               <ArrowUpRight className="h-4 w-4" />
             </Button>
-            <Button href="#career-studio" variant="outlineLight" size="lg">
+            <Button href="#career-studio" variant="secondary" size="lg">
               Career Studio
               <ArrowRight className="h-4 w-4" />
             </Button>
-            <Button href="#growth-simulator" variant="outlineLight" size="lg">
+            <Button href="#growth-simulator" variant="secondary" size="lg">
               Growth Simulator
             </Button>
           </div>
@@ -70,21 +70,21 @@ export default function ExperienceLabPage() {
       </section>
 
       {/* Official Speaker Booth Integration */}
-      <section className="border-b border-[#E4E7EC] bg-white py-14 sm:py-16">
+      <section className="border-b border-[#E2DDD3] bg-white py-14 sm:py-16">
         <Container>
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#7167E8]">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#1A3C34]">
                 <Mic className="h-4 w-4" />
                 Speaking Development
               </div>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#101828]">
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#1A3C34]">
                 Start with InteractUp&apos;s official 30-second Speaker Booth
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-[#667085]">
+              <p className="mt-3 text-base leading-relaxed text-[#525B56]">
                 Rather than duplicating an existing working tool, Experience Lab
                 routes you straight to the official Speaker Booth at{" "}
-                <strong className="font-medium text-[#101828]">
+                <strong className="font-medium text-[#1A3C34]">
                   interactup.in/booth
                 </strong>{" "}
                 to sharpen concise thinking for interviews, debates, and pitches.
@@ -109,15 +109,15 @@ export default function ExperienceLabPage() {
               {SPEAKING_TIPS.map((tip, idx) => (
                 <div
                   key={tip.title}
-                  className="rounded-[18px] border border-[#E4E7EC] bg-[#F6F7F2] p-5"
+                  className="rounded-[18px] border border-[#E2DDD3] bg-[#F8F6F1] p-5"
                 >
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#101828] text-xs font-bold text-[#C8F36B]">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#C98A2E]/35 bg-[#F7EFE1] text-xs font-bold text-[#8C5C14]">
                     0{idx + 1}
                   </span>
-                  <h3 className="mt-4 text-sm font-semibold text-[#101828]">
+                  <h3 className="mt-4 text-sm font-semibold text-[#1A3C34]">
                     {tip.title}
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[#667085]">
+                  <p className="mt-2 text-xs leading-relaxed text-[#525B56]">
                     {tip.description}
                   </p>
                 </div>
@@ -136,7 +136,7 @@ export default function ExperienceLabPage() {
               title="Articulate real achievements clearly"
               description="Draft authentic LinkedIn posts using transparent, deterministic templates that keep you in full editorial control."
             />
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#7167E8]">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1A3C34]">
               <Sparkles className="h-4 w-4" />
               Zero AI API • Editable Output
             </span>
@@ -148,7 +148,7 @@ export default function ExperienceLabPage() {
       {/* Growth Journey Simulator */}
       <section
         id="growth-simulator"
-        className="scroll-mt-24 border-t border-[#E4E7EC] bg-[#F6F7F2] py-14 sm:py-16"
+        className="scroll-mt-24 border-t border-[#E2DDD3] bg-[#F8F6F1] py-14 sm:py-16"
       >
         <Container>
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
@@ -157,7 +157,7 @@ export default function ExperienceLabPage() {
               title="Visualize a steady participation journey"
               description="Test how milestones build across five symbolic stages — strictly a demonstration with no official certificates or credentials."
             />
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#7167E8]">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1A3C34]">
               <TrendingUp className="h-4 w-4" />
               Local State Only
             </span>

@@ -8,9 +8,11 @@ import {
   ChevronDown,
   Copy,
   FileText,
+  Loader2,
 } from "lucide-react";
 import { OFFICIAL_LINKS } from "@/lib/constants";
 import { Button } from "@/components/ui/Button";
+import { formatEnquiryBrief, validateEnquiryPayload } from "@/lib/enquiry";
 
 type EnquiryType =
   | "College Partnership"
@@ -26,39 +28,76 @@ export function EnquiryForm() {
     "College Partnership"
   );
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [deliveryNotice, setDeliveryNotice] = useState<{
+    tone: "sent" | "unconfigured";
+    text: string;
+  } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [preparedBrief, setPreparedBrief] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
-  function handlePrepareBrief(e: React.FormEvent) {
+  async function handlePrepareBrief(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    setDeliveryNotice(null);
     setPreparedBrief(null);
     setCopied(false);
 
-    if (!name.trim() || !email.trim() || !message.trim()) {
-      setError(
-        "Please fill in your name, email address, and message before continuing."
-      );
+    const validated = validateEnquiryPayload({
+      type: "general",
+      name,
+      email,
+      organization,
+      enquiryType,
+      message,
+      website,
+    });
+
+    if (!validated.ok) {
+      setError(validated.error);
       return;
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError("Please enter a valid email address.");
-      return;
+    setPreparedBrief(formatEnquiryBrief(validated.data));
+    setSubmitting(true);
+
+    try {
+      const response = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(validated.data),
+      });
+      const result = (await response.json().catch(() => null)) as
+        | { ok?: boolean; configured?: boolean; message?: string; error?: string }
+        | null;
+
+      if (response.ok && result?.ok) {
+        setDeliveryNotice({
+          tone: "sent",
+          text:
+            result.message ||
+            "Your enquiry has been delivered to InteractUp's authorised intake destination.",
+        });
+      } else {
+        setDeliveryNotice({
+          tone: "unconfigured",
+          text:
+            result?.message ||
+            result?.error ||
+            "Direct enquiry delivery is not yet connected to an authorised InteractUp destination. Copy the structured brief below to share via official channels.",
+        });
+      }
+    } catch {
+      setDeliveryNotice({
+        tone: "unconfigured",
+        text:
+          "Could not reach the submission endpoint right now. Your structured brief is ready below to copy and share via official channels.",
+      });
+    } finally {
+      setSubmitting(false);
     }
-
-    const brief = [
-      `InteractUp Nexus Enquiry — ${enquiryType}`,
-      `Name: ${name.trim()}`,
-      `Reply Email: ${email.trim()}`,
-      `Organization / Campus: ${organization.trim() || "Not specified"}`,
-      "",
-      "Message:",
-      message.trim(),
-    ].join("\n");
-
-    setPreparedBrief(brief);
   }
 
   async function handleCopy() {
@@ -76,21 +115,34 @@ export function EnquiryForm() {
     <form
       onSubmit={handlePrepareBrief}
       noValidate
-      className="rounded-[24px] border border-[#E4E7EC] bg-white p-6 sm:p-8"
+      className="rounded-[24px] border border-[#E2DDD3] bg-white p-6 sm:p-8"
     >
-      <div className="mb-6 rounded-[14px] border border-[#7167E8]/25 bg-[#7167E8]/[0.06] p-4 text-xs leading-relaxed text-[#101828]">
-        <strong className="font-semibold">Honest delivery notice:</strong> No
-        backend database or unverified email address is connected in this
-        public build. Submitting validates your details and formats a copyable
-        enquiry brief you can share directly through InteractUp&apos;s official
-        WhatsApp community or interactup.in.
+      <div className="mb-6 rounded-[14px] border border-[#1A3C34]/25 bg-[#1A3C34]/[0.06] p-4 text-xs leading-relaxed text-[#1A3C34]">
+        <strong className="font-semibold">Submission status:</strong> Direct
+        delivery activates automatically once an authorised destination is
+        configured server-side. Until then, submitting validates your details
+        and formats a copyable brief for InteractUp&apos;s official WhatsApp
+        community or interactup.in.
+      </div>
+
+      {/* Hidden honeypot input for spam protection */}
+      <div className="sr-only" aria-hidden="true">
+        <label htmlFor="enquiry-website">Leave this field empty</label>
+        <input
+          id="enquiry-website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+        />
       </div>
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
           <label
             htmlFor="enquiry-name"
-            className="mb-1.5 block text-sm font-medium text-[#101828]"
+            className="mb-1.5 block text-sm font-medium text-[#1A3C34]"
           >
             Full name <span className="text-red-600">*</span>
           </label>
@@ -101,14 +153,14 @@ export function EnquiryForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your full name"
-            className="h-12 w-full rounded-[12px] border border-[#E4E7EC] bg-[#F6F7F2] px-4 text-sm text-[#101828] focus:border-[#7167E8] focus:bg-white focus:outline-none"
+            className="h-12 w-full rounded-[12px] border border-[#E2DDD3] bg-[#F8F6F1] px-4 text-sm text-[#1A3C34] focus:border-[#1A3C34] focus:bg-white focus:outline-none"
           />
         </div>
 
         <div>
           <label
             htmlFor="enquiry-email"
-            className="mb-1.5 block text-sm font-medium text-[#101828]"
+            className="mb-1.5 block text-sm font-medium text-[#1A3C34]"
           >
             Your reply email <span className="text-red-600">*</span>
           </label>
@@ -119,14 +171,14 @@ export function EnquiryForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="h-12 w-full rounded-[12px] border border-[#E4E7EC] bg-[#F6F7F2] px-4 text-sm text-[#101828] focus:border-[#7167E8] focus:bg-white focus:outline-none"
+            className="h-12 w-full rounded-[12px] border border-[#E2DDD3] bg-[#F8F6F1] px-4 text-sm text-[#1A3C34] focus:border-[#1A3C34] focus:bg-white focus:outline-none"
           />
         </div>
 
         <div>
           <label
             htmlFor="enquiry-org"
-            className="mb-1.5 block text-sm font-medium text-[#101828]"
+            className="mb-1.5 block text-sm font-medium text-[#1A3C34]"
           >
             College or company
           </label>
@@ -136,14 +188,14 @@ export function EnquiryForm() {
             value={organization}
             onChange={(e) => setOrganization(e.target.value)}
             placeholder="Optional"
-            className="h-12 w-full rounded-[12px] border border-[#E4E7EC] bg-[#F6F7F2] px-4 text-sm text-[#101828] focus:border-[#7167E8] focus:bg-white focus:outline-none"
+            className="h-12 w-full rounded-[12px] border border-[#E2DDD3] bg-[#F8F6F1] px-4 text-sm text-[#1A3C34] focus:border-[#1A3C34] focus:bg-white focus:outline-none"
           />
         </div>
 
         <div>
           <label
             htmlFor="enquiry-type"
-            className="mb-1.5 block text-sm font-medium text-[#101828]"
+            className="mb-1.5 block text-sm font-medium text-[#1A3C34]"
           >
             Enquiry type
           </label>
@@ -152,7 +204,7 @@ export function EnquiryForm() {
               id="enquiry-type"
               value={enquiryType}
               onChange={(e) => setEnquiryType(e.target.value as EnquiryType)}
-              className="nexus-select rounded-[12px] border border-[#E4E7EC] bg-[#F6F7F2] text-sm font-medium text-[#101828] focus:border-[#7167E8] focus:bg-white focus:outline-none"
+              className="nexus-select rounded-[12px] border border-[#E2DDD3] bg-[#F8F6F1] text-sm font-medium text-[#1A3C34] focus:border-[#1A3C34] focus:bg-white focus:outline-none"
             >
               <option>College Partnership</option>
               <option>Corporate Collaboration</option>
@@ -160,7 +212,7 @@ export function EnquiryForm() {
               <option>Founder / Startup</option>
             </select>
             <ChevronDown
-              className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#667085]"
+              className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#525B56]"
               aria-hidden="true"
             />
           </div>
@@ -170,7 +222,7 @@ export function EnquiryForm() {
       <div className="mt-5">
         <label
           htmlFor="enquiry-message"
-          className="mb-1.5 block text-sm font-medium text-[#101828]"
+          className="mb-1.5 block text-sm font-medium text-[#1A3C34]"
         >
           How would you like to collaborate?{" "}
           <span className="text-red-600">*</span>
@@ -182,7 +234,7 @@ export function EnquiryForm() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Share your campus, project track, or goals..."
-          className="w-full rounded-[12px] border border-[#E4E7EC] bg-[#F6F7F2] p-4 text-sm text-[#101828] focus:border-[#7167E8] focus:bg-white focus:outline-none"
+          className="w-full rounded-[12px] border border-[#E2DDD3] bg-[#F8F6F1] p-4 text-sm text-[#1A3C34] focus:border-[#1A3C34] focus:bg-white focus:outline-none"
         />
       </div>
 
@@ -197,9 +249,13 @@ export function EnquiryForm() {
       )}
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
-        <Button type="submit" variant="primary" size="lg">
-          <FileText className="h-4 w-4" />
-          Prepare Enquiry Brief
+        <Button type="submit" variant="primary" size="lg" disabled={submitting}>
+          {submitting ? (
+            <Loader2 className="h-4 w-4 animate-spin" />
+          ) : (
+            <FileText className="h-4 w-4" />
+          )}
+          {submitting ? "Checking delivery..." : "Prepare Enquiry Brief"}
         </Button>
 
         <Button
@@ -213,16 +269,29 @@ export function EnquiryForm() {
         </Button>
       </div>
 
+      {deliveryNotice && (
+        <div
+          role="status"
+          className={
+            deliveryNotice.tone === "sent"
+              ? "mt-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs leading-relaxed text-emerald-900"
+              : "mt-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-950"
+          }
+        >
+          {deliveryNotice.text}
+        </div>
+      )}
+
       {preparedBrief && (
-        <div className="mt-6 rounded-[16px] border border-[#E4E7EC] bg-[#F6F7F2] p-4">
+        <div className="mt-6 rounded-[16px] border border-[#E2DDD3] bg-[#F8F6F1] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#7167E8]">
+            <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#1A3C34]">
               Ready to copy &amp; share
             </p>
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E4E7EC] bg-white px-3 py-1.5 text-xs font-semibold text-[#101828] transition-colors hover:border-[#101828]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2DDD3] bg-white px-3 py-1.5 text-xs font-semibold text-[#1A3C34] transition-colors hover:border-[#1A3C34]"
             >
               {copied ? (
                 <>
@@ -237,16 +306,16 @@ export function EnquiryForm() {
               )}
             </button>
           </div>
-          <pre className="mt-3 whitespace-pre-wrap break-words font-sans text-xs leading-relaxed text-[#101828]">
+          <pre className="mt-3 whitespace-pre-wrap break-words font-sans text-xs leading-relaxed text-[#1A3C34]">
             {preparedBrief}
           </pre>
-          <p className="mt-3 text-xs text-[#667085]">
+          <p className="mt-3 text-xs text-[#525B56]">
             Share this brief via the{" "}
             <a
               href={OFFICIAL_LINKS.whatsappCommunity}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#101828] underline"
+              className="font-semibold text-[#1A3C34] underline"
             >
               Official WhatsApp Community
             </a>{" "}
@@ -255,7 +324,7 @@ export function EnquiryForm() {
               href={OFFICIAL_LINKS.website}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#101828] underline"
+              className="font-semibold text-[#1A3C34] underline"
             >
               interactup.in
             </a>

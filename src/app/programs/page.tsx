@@ -11,15 +11,15 @@ export const metadata = {
 export default function ProgramsPage() {
   return (
     <>
-      <section className="bg-[#101828] bg-grid-dark py-14 text-white sm:py-16">
+      <section className="border-b border-[#E2DDD3] bg-[#F8F6F1] bg-editorial-light py-14 text-[#1A3C34] sm:py-16">
         <Container>
-          <Badge variant="dark" className="border-white/15 bg-white/5 text-[#C8F36B]">
-            13 Specialized Ecosystems
+          <Badge variant="dark" className="border-[#C98A2E]/35 text-[#8C5C14]">
+            13 Specialized Initiatives
           </Badge>
           <h1 className="mt-4 max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
             Every InteractUp initiative, organized clearly
           </h1>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-300">
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#525B56]">
             Search by keyword or filter across the four core pillars and target
             audiences to find the right circle for your stage.
           </p>

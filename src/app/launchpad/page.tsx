@@ -21,15 +21,15 @@ export const metadata = {
 export default function LaunchpadPage() {
   return (
     <>
-      <section className="bg-[#101828] bg-grid-dark bg-grain py-16 text-white sm:py-20">
+      <section className="border-b border-[#E2DDD3] bg-[#F8F6F1] bg-editorial-light py-16 text-[#1A3C34] sm:py-20">
         <Container>
-          <Badge variant="dark" className="border-white/15 bg-white/5 text-[#C8F36B]">
+          <Badge variant="dark" className="border-[#C98A2E]/35 text-[#8C5C14]">
             Startup &amp; Learning Hub
           </Badge>
           <h1 className="mt-5 max-w-3xl text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
             Build ventures, sharpen thinking, and pitch with clarity
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#525B56] sm:text-lg">
             Access published applications for Startup Launchpad pitching and the
             Mind Nutrients cohort — with clear distinctions between open
             application forms and invite-only tracks.
@@ -47,7 +47,7 @@ export default function LaunchpadPage() {
             <Button
               href={OFFICIAL_LINKS.mindNutrientsForm}
               external
-              variant="outlineLight"
+              variant="secondary"
               size="lg"
             >
               Apply for Invitation
@@ -68,23 +68,23 @@ export default function LaunchpadPage() {
 
           <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
             {/* Startup Launchpad */}
-            <article className="flex h-full flex-col rounded-[24px] border border-[#E4E7EC] bg-white p-7 sm:p-8">
+            <article className="flex h-full flex-col rounded-[24px] border border-[#E2DDD3] bg-white p-7 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#C8F36B]/30 text-[#101828]">
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#C98A2E]/35 bg-[#F7EFE1] text-[#8C5C14]">
                   <Rocket className="h-6 w-6" />
                 </span>
                 <Badge variant="lime">Open Application</Badge>
               </div>
-              <h2 className="mt-5 text-2xl font-semibold tracking-tight text-[#101828]">
+              <h2 className="mt-5 text-2xl font-semibold tracking-tight text-[#1A3C34]">
                 Startup Launchpad &amp; Pitch Track
               </h2>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-[#667085]">
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-[#525B56]">
                 Designed for aspiring founders and student builders ready to
                 present an early concept, gather candid peer feedback, and test
                 readiness with InteractUp&apos;s entrepreneurship ecosystem.
               </p>
 
-              <div className="mt-5 rounded-xl border border-[#E4E7EC] bg-[#F6F7F2] p-4 text-xs leading-relaxed text-[#101828]">
+              <div className="mt-5 rounded-xl border border-[#E2DDD3] bg-[#F8F6F1] p-4 text-xs leading-relaxed text-[#1A3C34]">
                 <p>
                   <strong>Audience &amp; Eligibility:</strong> Aspiring
                   founders, early-stage builders, and student teams with a
@@ -109,26 +109,26 @@ export default function LaunchpadPage() {
             </article>
 
             {/* Mind Nutrients */}
-            <article className="flex h-full flex-col rounded-[24px] border border-[#E4E7EC] bg-white p-7 sm:p-8">
+            <article className="flex h-full flex-col rounded-[24px] border border-[#E2DDD3] bg-white p-7 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#7167E8]/15 text-[#7167E8]">
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#1A3C34]/20 bg-[#EAF0EC] text-[#1A3C34]">
                   <Brain className="h-6 w-6" />
                 </span>
-                <Badge variant="dark" className="border-[#C8F36B]/40 text-[#C8F36B]">
+                <Badge variant="amber">
                   Invite-only · Apply for Invitation
                 </Badge>
               </div>
-              <h2 className="mt-5 text-2xl font-semibold tracking-tight text-[#101828]">
+              <h2 className="mt-5 text-2xl font-semibold tracking-tight text-[#1A3C34]">
                 Mind Nutrients Learning Cohort
               </h2>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-[#667085]">
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-[#525B56]">
                 A small-group upskilling cohort where participants study complex
                 modern topics — such as AI workflows, policy, valuation, and
                 technology systems — and teach them back under strict timers to
                 build rapid thought structuring.
               </p>
 
-              <div className="mt-5 rounded-xl border border-[#E4E7EC] bg-[#F6F7F2] p-4 text-xs leading-relaxed text-[#101828]">
+              <div className="mt-5 rounded-xl border border-[#E2DDD3] bg-[#F8F6F1] p-4 text-xs leading-relaxed text-[#1A3C34]">
                 <p>
                   <strong>Audience &amp; Eligibility:</strong> Students and
                   young professionals interested in structured small-group
@@ -156,7 +156,7 @@ export default function LaunchpadPage() {
       </section>
 
       {/* Invite-Only vs Co-founder Opportunities */}
-      <section className="border-t border-[#E4E7EC] bg-white py-14 sm:py-16">
+      <section className="border-t border-[#E2DDD3] bg-white py-14 sm:py-16">
         <Container>
           <SectionHeading
             eyebrow="Access Clarity"
@@ -165,17 +165,15 @@ export default function LaunchpadPage() {
           />
 
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-            <div className="rounded-[22px] border border-white/10 bg-[#101828] p-7 text-white">
+            <div className="rounded-[20px] border border-[#E2DDD3] bg-white p-7 text-[#1C1E1C]">
               <div className="flex items-center justify-between gap-2">
-                <Lock className="h-5 w-5 text-[#C8F36B]" />
-                <Badge variant="dark" className="border-[#C8F36B]/40 text-[#C8F36B]">
-                  Invite-Only / Curated
-                </Badge>
+                <Lock className="h-5 w-5 text-[#1A3C34]" />
+                <Badge variant="amber">Invite-Only / Curated</Badge>
               </div>
-              <h3 className="mt-4 text-xl font-semibold">
+              <h3 className="mt-4 font-serif text-xl font-semibold text-[#1A3C34]">
                 Blueprint Syndicate
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+              <p className="mt-2.5 text-sm leading-relaxed text-[#525B56]">
                 A collaborative partner initiative where selected members
                 co-create business ideas and co-lead early-stage startup
                 projects together. Entry is curated rather than open self-signup.
@@ -183,7 +181,7 @@ export default function LaunchpadPage() {
               <div className="mt-6">
                 <Button
                   href="/programs/blueprint-syndicate"
-                  variant="outlineLight"
+                  variant="secondary"
                   size="sm"
                 >
                   Learn about Blueprint Syndicate
@@ -192,15 +190,15 @@ export default function LaunchpadPage() {
               </div>
             </div>
 
-            <div className="rounded-[22px] border border-[#E4E7EC] bg-[#F6F7F2] p-7">
+            <div className="rounded-[22px] border border-[#E2DDD3] bg-[#F8F6F1] p-7">
               <div className="flex items-center justify-between gap-2">
-                <Users className="h-5 w-5 text-[#7167E8]" />
+                <Users className="h-5 w-5 text-[#1A3C34]" />
                 <Badge variant="violet">Open Community Track</Badge>
               </div>
-              <h3 className="mt-4 text-xl font-semibold text-[#101828]">
+              <h3 className="mt-4 text-xl font-semibold text-[#1A3C34]">
                 Co-Founder Discovery &amp; Pitch Prep
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#667085]">
+              <p className="mt-2.5 text-sm leading-relaxed text-[#525B56]">
                 Start inside the public WhatsApp community and Start-Up Group to
                 meet fellow builders, trade candid feedback, and warm up your
                 30-second pitch in the official Speaker Booth before submitting.

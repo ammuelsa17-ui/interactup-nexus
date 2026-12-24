@@ -4,7 +4,7 @@ export function filterInitiatives(
   items: Initiative[],
   query: string,
   category: string,
-  audience: string = "all"
+  audience = "all"
 ): Initiative[] {
   const normalized = query.trim().toLowerCase();
 
@@ -29,8 +29,8 @@ export function filterOpportunities(
   items: Opportunity[],
   query: string,
   type: string,
-  audience: string = "all",
-  status: string = "all"
+  audience = "all",
+  status = "all"
 ): Opportunity[] {
   const normalized = query.trim().toLowerCase();
 

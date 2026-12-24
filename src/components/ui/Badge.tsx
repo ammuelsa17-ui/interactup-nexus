@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 import React from "react";
 
-type BadgeVariant = "lime" | "violet" | "dark" | "light" | "outline" | "upcoming";
+type BadgeVariant = "teal" | "navy" | "dark" | "light" | "outline" | "amber" | "lime" | "violet" | "upcoming";
 
 interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   variant?: BadgeVariant;
@@ -9,12 +9,16 @@ interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 const variantStyles: Record<BadgeVariant, string> = {
-  lime: "bg-[#C8F36B] text-[#101828] border border-[#B7E554]",
-  violet: "bg-[#7167E8]/15 text-[#544BC7] border border-[#7167E8]/30",
-  dark: "bg-[#101828] text-white border border-white/10",
-  light: "bg-white text-[#101828] border border-[#E4E7EC]",
-  outline: "bg-transparent text-[#667085] border border-[#E4E7EC]",
-  upcoming: "bg-[#7167E8]/10 text-[#4F46C5] border border-[#7167E8]/25",
+  teal: "bg-[#EAF0EC] text-[#1A3C34] border border-[#1A3C34]/20",
+  navy: "bg-[#1A3C34] text-white border border-[#1A3C34]",
+  dark: "bg-[#F7EFE1] text-[#8C5C14] border border-[#C98A2E]/35",
+  light: "bg-white text-[#1A3C34] border border-[#E2DDD3]",
+  outline: "bg-transparent text-[#525B56] border border-[#C9C3B6]",
+  amber: "bg-[#F7EFE1] text-[#8C5C14] border border-[#C98A2E]/40",
+  // Legacy semantic aliases mapped cleanly to Forest / Ochre / Cream palette
+  lime: "bg-[#EAF0EC] text-[#1A3C34] border border-[#1A3C34]/25",
+  violet: "bg-[#F1EDE4] text-[#1C1E1C] border border-[#C9C3B6]",
+  upcoming: "bg-[#F7EFE1] text-[#8C5C14] border border-[#C98A2E]/40",
 };
 
 export function Badge({
@@ -26,7 +30,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium leading-none tracking-tight whitespace-nowrap",
+        "inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] leading-none whitespace-nowrap",
         variantStyles[variant],
         className
       )}

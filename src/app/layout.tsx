@@ -7,12 +7,12 @@ import { SITE_META } from "@/lib/constants";
 export const metadata: Metadata = {
   metadataBase: new URL("https://interactup-nexus-tau.vercel.app"),
   title: {
-    default: `${SITE_META.name} — Youth Opportunity, Leadership & Collaboration`,
+    default: `${SITE_META.name} — Building Confident Communicators & Future Leaders`,
     template: `%s | ${SITE_META.name}`,
   },
   description: SITE_META.description,
   openGraph: {
-    title: `${SITE_META.name} — Your Potential Deserves a Bigger Platform`,
+    title: `${SITE_META.name} — Building Confident Communicators. Developing Future Leaders.`,
     description: SITE_META.description,
     type: "website",
     siteName: SITE_META.name,
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
         url: "/og-image.svg",
         width: 1200,
         height: 630,
-        alt: "InteractUp Nexus — 13+ specialized ecosystems across 5 pathways",
+        alt: "InteractUp — Institutional youth development and partnership ecosystem",
       },
     ],
   },
@@ -48,14 +48,14 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="flex min-h-screen flex-col font-sans antialiased">
+      <body className="flex min-h-screen flex-col bg-[#F8F6F1] font-sans text-[#1C1E1C] antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-[#C8F36B] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#101828]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-[#1A3C34] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
         >
           Skip to main content
         </a>

@@ -8,24 +8,23 @@ import { OFFICIAL_LINKS } from "@/lib/constants";
 export const metadata = {
   title: "Community Showcase",
   description:
-    "Explore InteractUp's verified workshop, debate, community circle, and networking formats with honest editorial placeholders.",
+    "Explore InteractUp's workshop, debate, community circle, and networking formats across the student and young-professional ecosystem.",
 };
 
 export default function CommunityPage() {
   return (
     <>
-      <section className="bg-[#101828] bg-grid-dark bg-grain py-14 text-white sm:py-16">
+      <section className="border-b border-[#E2DDD3] bg-[#F8F6F1] bg-editorial-light py-14 text-[#1A3C34] sm:py-16">
         <Container>
-          <Badge variant="dark" className="border-white/15 bg-white/5 text-[#C8F36B]">
+          <Badge variant="dark" className="border-[#C98A2E]/35 text-[#8C5C14]">
             Community Showcase
           </Badge>
           <h1 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
             Where workshops, debates, and real connections happen
           </h1>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-300">
-            Filter verified InteractUp formats across workshops, debates,
-            community circles, and networking — without fabricated stock photos,
-            invented dates, or fake testimonials.
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#525B56]">
+            Explore InteractUp&apos;s recurring formats across workshops,
+            debates, peer circles, and cross-industry networking.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button
@@ -40,7 +39,7 @@ export default function CommunityPage() {
             <Button
               href={OFFICIAL_LINKS.instagram}
               external
-              variant="outlineLight"
+              variant="secondary"
               size="md"
             >
               Official Instagram

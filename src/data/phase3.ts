@@ -28,7 +28,7 @@ export const COMMUNITY_SHOWCASE_ITEMS: CommunityShowcaseItem[] = [
     category: "Workshops",
     caption:
       "Structured weekend practice built for spontaneous articulation, active listening, and supportive peer feedback in a low-pressure room.",
-    formatLabel: "Format spotlight • Media slot ready",
+    formatLabel: "Format spotlight",
     accent: "lime",
     relatedHref: "/programs/fluency-weekend-sessions",
     relatedLabel: "View initiative",
@@ -39,7 +39,7 @@ export const COMMUNITY_SHOWCASE_ITEMS: CommunityShowcaseItem[] = [
     category: "Workshops",
     caption:
       "Hands-on profile reviews and writing frameworks helping students and young professionals translate real projects into credible digital presence.",
-    formatLabel: "Format spotlight • Media slot ready",
+    formatLabel: "Format spotlight",
     accent: "violet",
     relatedHref: "/programs/linkedin-personal-branding",
     relatedLabel: "View initiative",
@@ -50,7 +50,7 @@ export const COMMUNITY_SHOWCASE_ITEMS: CommunityShowcaseItem[] = [
     category: "Debates",
     caption:
       "Prepared talks, rebuttals, mock presses, and moderated debates designed to help youth conquer stage fear and think clearly under pressure.",
-    formatLabel: "Format spotlight • Media slot ready",
+    formatLabel: "Format spotlight",
     accent: "lime",
     relatedHref: "/programs/inspiretalk",
     relatedLabel: "View initiative",
@@ -61,7 +61,7 @@ export const COMMUNITY_SHOWCASE_ITEMS: CommunityShowcaseItem[] = [
     category: "Debates",
     caption:
       "Global-facing public speaking and extempore discussions hosted under InteractUp International to broaden perspectives across regions.",
-    formatLabel: "Format spotlight • Media slot ready",
+    formatLabel: "Format spotlight",
     accent: "violet",
     relatedHref: "/programs/interactup-international",
     relatedLabel: "View initiative",
@@ -72,7 +72,7 @@ export const COMMUNITY_SHOWCASE_ITEMS: CommunityShowcaseItem[] = [
     category: "Community",
     caption:
       "Welcoming spaces centered on genuine human connection, personal wellbeing, and belonging across a multi-campus youth community.",
-    formatLabel: "Format spotlight • Media slot ready",
+    formatLabel: "Format spotlight",
     accent: "lime",
     relatedHref: "/programs/connect-circle",
     relatedLabel: "View initiative",
@@ -83,7 +83,7 @@ export const COMMUNITY_SHOWCASE_ITEMS: CommunityShowcaseItem[] = [
     category: "Community",
     caption:
       "Youth volunteering drives, awareness initiatives, and civic participation coordinated through student teams and partner groups.",
-    formatLabel: "Format spotlight • Media slot ready",
+    formatLabel: "Format spotlight",
     accent: "violet",
     relatedHref: "/programs/interactup-social",
     relatedLabel: "View initiative",
@@ -94,7 +94,7 @@ export const COMMUNITY_SHOWCASE_ITEMS: CommunityShowcaseItem[] = [
     category: "Networking",
     caption:
       "Cross-industry conversations connecting early-career professionals, mentors, and senior students for referrals and peer perspective.",
-    formatLabel: "Format spotlight • Media slot ready",
+    formatLabel: "Format spotlight",
     accent: "lime",
     relatedHref: "/programs/interactup-professionals",
     relatedLabel: "View initiative",
@@ -105,7 +105,7 @@ export const COMMUNITY_SHOWCASE_ITEMS: CommunityShowcaseItem[] = [
     category: "Networking",
     caption:
       "Collaborative check-ins supporting early-stage founders with candid feedback, co-founder discovery, and execution accountability.",
-    formatLabel: "Format spotlight • Media slot ready",
+    formatLabel: "Format spotlight",
     accent: "violet",
     relatedHref: "/programs/start-up-group",
     relatedLabel: "View initiative",

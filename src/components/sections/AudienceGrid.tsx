@@ -29,32 +29,32 @@ export function AudienceGrid() {
               <Link
                 key={pathway.id}
                 href={pathway.href}
-                className="card-interactive group flex h-full flex-col rounded-[20px] border border-[#E4E7EC] bg-white p-6 hover:border-[#101828]"
+                className="card-interactive group flex h-full flex-col rounded-[20px] border border-[#E2DDD3] bg-white p-6 hover:border-[#1A3C34]"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F6F7F2] text-[#101828] transition-colors group-hover:bg-[#C8F36B]">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F8F6F1] text-[#1A3C34] transition-colors group-hover:bg-[#1A3C34]">
                   <Icon className="h-5 w-5" />
                 </span>
 
-                <h3 className="mt-5 text-xl font-semibold tracking-tight text-[#101828]">
+                <h3 className="mt-5 text-xl font-semibold tracking-tight text-[#1A3C34]">
                   {pathway.title}
                 </h3>
-                <p className="mt-1.5 text-sm font-medium text-[#7167E8]">
+                <p className="mt-1.5 text-sm font-medium text-[#1A3C34]">
                   {pathway.subtitle}
                 </p>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-[#667085]">
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-[#525B56]">
                   {pathway.description}
                 </p>
 
-                <ul className="mt-5 space-y-1.5 border-t border-[#E4E7EC] pt-4 text-xs text-[#101828]">
+                <ul className="mt-5 space-y-1.5 border-t border-[#E2DDD3] pt-4 text-xs text-[#1A3C34]">
                   {pathway.highlights.map((item) => (
                     <li key={item} className="flex items-start gap-2">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#7167E8]" />
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1A3C34]" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
 
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#101828] group-hover:text-[#7167E8]">
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1A3C34] group-hover:text-[#1A3C34]">
                   {pathway.ctaLabel}
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </span>

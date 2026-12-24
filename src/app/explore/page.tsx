@@ -13,9 +13,9 @@ export const metadata = {
 export default function ExplorePage() {
   return (
     <>
-      <section className="bg-[#101828] bg-grid-dark py-14 text-white sm:py-16">
+      <section className="border-b border-[#E2DDD3] bg-[#F8F6F1] bg-editorial-light py-14 text-[#1A3C34] sm:py-16">
         <Container>
-          <Badge variant="dark" className="border-white/15 bg-white/5 text-[#C8F36B]">
+          <Badge variant="dark" className="border-[#C98A2E]/35 text-[#8C5C14]">
             Opportunity Explorer
           </Badge>
           <div className="mt-4 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -23,7 +23,7 @@ export default function ExplorePage() {
               <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
                 Find opportunities that match your goals
               </h1>
-              <p className="mt-3 text-base leading-relaxed text-slate-300">
+              <p className="mt-3 text-base leading-relaxed text-[#525B56]">
                 Filter across categories, target audiences, and status. Verified
                 official links are clearly distinguished from upcoming cycles and
                 historical archives.
@@ -33,7 +33,7 @@ export default function ExplorePage() {
               href={OFFICIAL_LINKS.speakerBooth}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 shrink-0 items-center gap-2 rounded-[12px] bg-[#C8F36B] px-5 text-sm font-semibold text-[#101828] transition-colors hover:bg-[#B7E554]"
+              className="inline-flex h-12 shrink-0 items-center gap-2 rounded-[12px] bg-[#1A3C34] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#142F29]"
             >
               Try 30-sec Speaker Booth
               <ArrowUpRight className="h-4 w-4" />

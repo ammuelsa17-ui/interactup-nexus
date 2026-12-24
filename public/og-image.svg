@@ -1,30 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
-    </pattern>
-    <radialGradient id="limeGlow" cx="35%" cy="25%" r="45%">
-      <stop offset="0%" stop-color="rgba(200,243,107,0.22)"/>
-      <stop offset="100%" stop-color="rgba(200,243,107,0)"/>
-    </radialGradient>
-    <radialGradient id="violetGlow" cx="85%" cy="80%" r="45%">
-      <stop offset="0%" stop-color="rgba(113,103,232,0.24)"/>
-      <stop offset="100%" stop-color="rgba(113,103,232,0)"/>
-    </radialGradient>
-  </defs>
-  <rect width="1200" height="630" fill="#101828"/>
-  <rect width="1200" height="630" fill="url(#grid)"/>
-  <rect width="1200" height="630" fill="url(#limeGlow)"/>
-  <rect width="1200" height="630" fill="url(#violetGlow)"/>
-  <rect x="72" y="72" width="52" height="52" rx="14" fill="#C8F36B"/>
-  <circle cx="98" cy="98" r="14" fill="none" stroke="#101828" stroke-width="3"/>
-  <polygon points="98,87 103,98 98,109 93,98" fill="#101828"/>
-  <text x="142" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">InteractUp</text>
-  <text x="142" y="116" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="2.8" fill="#C8F36B">NEXUS</text>
-  <text x="72" y="260" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="700" fill="#FFFFFF">Your potential deserves</text>
-  <text x="72" y="340" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="700" fill="#C8F36B">a bigger platform.</text>
-  <text x="72" y="410" font-family="system-ui, -apple-system, sans-serif" font-size="26" fill="#CBD5E1">13+ specialized ecosystems connecting students, professionals,</text>
-  <text x="72" y="448" font-family="system-ui, -apple-system, sans-serif" font-size="26" fill="#CBD5E1">founders, colleges, and corporate partners.</text>
-  <rect x="72" y="505" width="320" height="48" rx="24" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.18)"/>
-  <text x="98" y="536" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#C8F36B">One Community. Five Pathways.</text>
+  <rect width="1200" height="630" fill="#F8F6F1"/>
+  <rect x="0" y="0" width="1200" height="10" fill="#1A3C34"/>
+  <rect x="0" y="616" width="1200" height="14" fill="#C98A2E"/>
+  <rect x="72" y="72" width="52" height="52" rx="6" fill="#FFFFFF" stroke="#1C1E1C" stroke-opacity="0.22" stroke-width="2"/>
+  <text x="98" y="109" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#1C1E1C">I</text>
+  <text x="142" y="99" font-family="Georgia, serif" font-size="26" font-weight="700" fill="#1C1E1C">InteractUp</text>
+  <text x="142" y="119" font-family="system-ui, sans-serif" font-size="12" font-weight="600" letter-spacing="2.4" fill="#525B56">YOUTH DEVELOPMENT ECOSYSTEM</text>
+  <line x1="72" y1="168" x2="148" y2="168" stroke="#C98A2E" stroke-width="4"/>
+  <text x="72" y="264" font-family="Georgia, serif" font-size="60" font-weight="700" fill="#1A3C34">Building Confident Communicators.</text>
+  <text x="72" y="340" font-family="Georgia, serif" font-size="60" font-weight="700" fill="#8C5C14">Developing Future Leaders.</text>
+  <text x="72" y="418" font-family="system-ui, sans-serif" font-size="25" fill="#525B56">Structured communication, leadership, professional readiness,</text>
+  <text x="72" y="456" font-family="system-ui, sans-serif" font-size="25" fill="#525B56">college chapters, and applied industry collaborations.</text>
+  <line x1="72" y1="518" x2="1128" y2="518" stroke="#E2DDD3" stroke-width="1.5"/>
+  <text x="72" y="560" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#1A3C34">Students  ·  Colleges &amp; Universities  ·  Corporate &amp; Brand Partners</text>
 </svg>

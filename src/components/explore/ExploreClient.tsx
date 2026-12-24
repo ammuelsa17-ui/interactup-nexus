@@ -107,8 +107,8 @@ export function ExploreClient() {
               className={cn(
                 "min-h-[40px] rounded-full border px-4 text-xs font-semibold transition-colors",
                 active
-                  ? "border-[#101828] bg-[#101828] text-white"
-                  : "border-[#E4E7EC] bg-white text-[#101828] hover:border-[#101828]"
+                  ? "border-[#1A3C34] bg-[#1A3C34] text-white"
+                  : "border-[#E2DDD3] bg-white text-[#1A3C34] hover:border-[#1A3C34]"
               )}
             >
               {tab.label} ({count})
@@ -123,8 +123,8 @@ export function ExploreClient() {
           className={cn(
             "inline-flex min-h-[40px] items-center gap-1.5 rounded-full border px-4 text-xs font-semibold transition-colors",
             savedOnly
-              ? "border-[#101828] bg-[#C8F36B] text-[#101828]"
-              : "border-[#E4E7EC] bg-white text-[#101828] hover:border-[#101828]"
+              ? "border-[#1A3C34] bg-[#1A3C34] text-white"
+              : "border-[#E2DDD3] bg-white text-[#1A3C34] hover:border-[#1A3C34]"
           )}
         >
           <Bookmark
@@ -136,7 +136,7 @@ export function ExploreClient() {
 
         <Link
           href="/programs"
-          className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-[#7167E8] hover:underline"
+          className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-[#1A3C34] hover:underline"
         >
           Looking for the 13 core programs?
           <ArrowRight className="h-3.5 w-3.5" />
@@ -144,11 +144,11 @@ export function ExploreClient() {
       </div>
 
       {/* Search & filter controls */}
-      <div className="rounded-[20px] border border-[#E4E7EC] bg-white p-5 sm:p-6">
+      <div className="rounded-[20px] border border-[#E2DDD3] bg-white p-5 sm:p-6">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-12">
           <div className="relative lg:col-span-5">
             <Search
-              className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#667085]"
+              className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#525B56]"
               aria-hidden="true"
             />
             <input
@@ -157,14 +157,14 @@ export function ExploreClient() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search opportunities, audits, workshops..."
               aria-label="Search opportunities"
-              className="h-12 w-full rounded-[12px] border border-[#E4E7EC] bg-[#F6F7F2] pl-11 pr-10 text-sm text-[#101828] placeholder:text-[#667085] focus:border-[#7167E8] focus:bg-white focus:outline-none"
+              className="h-12 w-full rounded-[12px] border border-[#E2DDD3] bg-[#F8F6F1] pl-11 pr-10 text-sm text-[#1A3C34] placeholder:text-[#525B56] focus:border-[#1A3C34] focus:bg-white focus:outline-none"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery("")}
                 aria-label="Clear search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#667085] hover:bg-[#E4E7EC]"
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#525B56] hover:bg-[#E2DDD3]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -179,7 +179,7 @@ export function ExploreClient() {
               id="explore-audience"
               value={audience}
               onChange={(e) => setAudience(e.target.value)}
-              className="nexus-select rounded-[12px] border border-[#E4E7EC] bg-[#F6F7F2] text-sm font-medium text-[#101828] focus:border-[#7167E8] focus:bg-white focus:outline-none"
+              className="nexus-select rounded-[12px] border border-[#E2DDD3] bg-[#F8F6F1] text-sm font-medium text-[#1A3C34] focus:border-[#1A3C34] focus:bg-white focus:outline-none"
             >
               <option value="all">All audiences</option>
               {Object.entries(AUDIENCE_LABELS).map(([key, label]) => (
@@ -189,7 +189,7 @@ export function ExploreClient() {
               ))}
             </select>
             <ChevronDown
-              className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#667085]"
+              className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#525B56]"
               aria-hidden="true"
             />
           </div>
@@ -202,7 +202,7 @@ export function ExploreClient() {
               id="explore-status"
               value={status}
               onChange={(e) => setStatus(e.target.value)}
-              className="nexus-select rounded-[12px] border border-[#E4E7EC] bg-[#F6F7F2] text-sm font-medium text-[#101828] focus:border-[#7167E8] focus:bg-white focus:outline-none"
+              className="nexus-select rounded-[12px] border border-[#E2DDD3] bg-[#F8F6F1] text-sm font-medium text-[#1A3C34] focus:border-[#1A3C34] focus:bg-white focus:outline-none"
             >
               <option value="all">All statuses</option>
               <option value="active">Active / Evergreen</option>
@@ -210,14 +210,14 @@ export function ExploreClient() {
               <option value="completed">Past projects</option>
             </select>
             <ChevronDown
-              className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#667085]"
+              className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#525B56]"
               aria-hidden="true"
             />
           </div>
 
           <div className="flex items-center justify-between lg:col-span-2 lg:justify-end">
-            <span className="text-sm text-[#667085]">
-              <strong className="font-semibold text-[#101828]">
+            <span className="text-sm text-[#525B56]">
+              <strong className="font-semibold text-[#1A3C34]">
                 {filtered.length}
               </strong>{" "}
               {filtered.length === 1 ? "result" : "results"}
@@ -227,7 +227,7 @@ export function ExploreClient() {
 
         {/* Category type pills */}
         <div
-          className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#E4E7EC] pt-4"
+          className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#E2DDD3] pt-4"
           role="group"
           aria-label="Filter by opportunity type"
         >
@@ -237,8 +237,8 @@ export function ExploreClient() {
             className={cn(
               "min-h-[38px] rounded-full px-4 text-xs font-semibold transition-colors",
               type === "all"
-                ? "bg-[#101828] text-white"
-                : "bg-[#F6F7F2] text-[#101828] hover:bg-[#E4E7EC]"
+                ? "bg-[#1A3C34] text-white"
+                : "bg-[#F8F6F1] text-[#1A3C34] hover:bg-[#E2DDD3]"
             )}
           >
             All types
@@ -251,8 +251,8 @@ export function ExploreClient() {
               className={cn(
                 "min-h-[38px] rounded-full px-4 text-xs font-semibold transition-colors",
                 type === oppType
-                  ? "bg-[#101828] text-white"
-                  : "bg-[#F6F7F2] text-[#101828] hover:bg-[#E4E7EC]"
+                  ? "bg-[#1A3C34] text-white"
+                  : "bg-[#F8F6F1] text-[#1A3C34] hover:bg-[#E2DDD3]"
               )}
             >
               {oppType}
@@ -262,7 +262,7 @@ export function ExploreClient() {
             <button
               type="button"
               onClick={clearAll}
-              className="ml-auto text-xs font-semibold text-[#7167E8] hover:underline"
+              className="ml-auto text-xs font-semibold text-[#1A3C34] hover:underline"
             >
               Reset all
             </button>
@@ -271,7 +271,7 @@ export function ExploreClient() {
       </div>
 
       {/* Transparency note */}
-      <p className="mt-4 text-xs text-[#667085]">
+      <p className="mt-4 text-xs text-[#525B56]">
         Saved opportunities stay privately in your browser (localStorage) — no
         account or sign-in required. Only verified official sources and
         destinations are listed.
@@ -292,14 +292,14 @@ export function ExploreClient() {
       ) : (
         <div
           role="status"
-          className="mt-8 rounded-[20px] border border-dashed border-[#E4E7EC] bg-white px-6 py-16 text-center"
+          className="mt-8 rounded-[20px] border border-dashed border-[#E2DDD3] bg-white px-6 py-16 text-center"
         >
-          <p className="text-lg font-semibold text-[#101828]">
+          <p className="text-lg font-semibold text-[#1A3C34]">
             {savedOnly && savedIds.length === 0
               ? "You haven't saved any opportunities yet"
               : "No opportunities match your current filters"}
           </p>
-          <p className="mx-auto mt-2 max-w-md text-sm text-[#667085]">
+          <p className="mx-auto mt-2 max-w-md text-sm text-[#525B56]">
             {savedOnly && savedIds.length === 0
               ? "Tap the bookmark icon on any opportunity card to keep it handy in this browser — no login needed."
               : "Some categories (such as standalone internships) are announced per cycle rather than kept open year-round. Reset filters or browse all 13 core programs."}
@@ -308,7 +308,7 @@ export function ExploreClient() {
             <button
               type="button"
               onClick={clearAll}
-              className="inline-flex h-11 items-center rounded-[12px] bg-[#C8F36B] px-5 text-sm font-semibold text-[#101828] hover:bg-[#B7E554]"
+              className="inline-flex h-11 items-center rounded-[12px] bg-[#1A3C34] px-5 text-sm font-semibold text-white hover:bg-[#142F29]"
             >
               {savedOnly && savedIds.length === 0
                 ? "Browse all listings"
@@ -316,7 +316,7 @@ export function ExploreClient() {
             </button>
             <Link
               href="/programs"
-              className="inline-flex h-11 items-center rounded-[12px] border border-[#E4E7EC] bg-[#F6F7F2] px-5 text-sm font-semibold text-[#101828] hover:border-[#101828]"
+              className="inline-flex h-11 items-center rounded-[12px] border border-[#E2DDD3] bg-[#F8F6F1] px-5 text-sm font-semibold text-[#1A3C34] hover:border-[#1A3C34]"
             >
               Browse 13 programs
             </Link>

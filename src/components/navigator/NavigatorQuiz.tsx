@@ -52,15 +52,15 @@ export function NavigatorQuiz() {
   const isPartnerProfile = profile === "company" || profile === "college";
 
   return (
-    <div className="overflow-hidden rounded-[24px] border border-white/15 bg-[#101828] p-6 text-white sm:p-8 lg:p-10">
+    <div className="overflow-hidden rounded-[20px] border border-[#E2DDD3] bg-[#F8F6F1] p-6 text-[#1C1E1C] sm:p-8 lg:p-10">
       {/* Progress bar & header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2DDD3] pb-6">
         <div>
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#C8F36B]">
-            <Sparkles className="h-3.5 w-3.5" />
+          <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C5C14]">
+            <Sparkles className="h-3.5 w-3.5 text-[#C98A2E]" />
             Nexus Navigator • Rule-Based Matcher
           </div>
-          <h3 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+          <h3 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-[#1A3C34] sm:text-3xl">
             {step === 1 && "Which pathway describes you best?"}
             {step === 2 && "What outcome matters most right now?"}
             {step === 3 && "Which format fits how you prefer to engage?"}
@@ -69,7 +69,7 @@ export function NavigatorQuiz() {
         </div>
 
         {step < 4 ? (
-          <span className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-slate-300">
+          <span className="rounded-full border border-[#C9C3B6] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1A3C34]">
             Step {step} of 3
           </span>
         ) : (
@@ -77,7 +77,7 @@ export function NavigatorQuiz() {
             <button
               type="button"
               onClick={() => setStep(3)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:border-[#C8F36B] hover:text-[#C8F36B]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#C9C3B6] bg-white px-3.5 py-1.5 text-xs font-medium text-[#1A3C34] transition-colors hover:border-[#1A3C34]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back
@@ -85,7 +85,7 @@ export function NavigatorQuiz() {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-4 py-1.5 text-xs font-medium text-white transition-colors hover:border-[#C8F36B] hover:text-[#C8F36B]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#C9C3B6] bg-white px-4 py-1.5 text-xs font-medium text-[#1A3C34] transition-colors hover:border-[#1A3C34]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Restart
@@ -102,7 +102,7 @@ export function NavigatorQuiz() {
               key={i}
               className={cn(
                 "h-1.5 rounded-full transition-colors duration-200",
-                i <= step ? "bg-[#C8F36B]" : "bg-white/10"
+                i <= step ? "bg-[#1A3C34]" : "bg-[#E2DDD3]"
               )}
             />
           ))}
@@ -122,19 +122,19 @@ export function NavigatorQuiz() {
                 className={cn(
                   "flex flex-col items-start rounded-[16px] border p-5 text-left transition-all duration-150",
                   selected
-                    ? "border-[#C8F36B] bg-[#C8F36B]/10"
-                    : "border-white/15 bg-white/[0.03] hover:border-white/30"
+                    ? "border-[#1A3C34] bg-[#EAF0EC]"
+                    : "border-[#E2DDD3] bg-white hover:border-[#C98A2E]"
                 )}
               >
                 <div className="flex w-full items-center justify-between gap-2">
-                  <span className="text-base font-semibold text-white">
+                  <span className="text-base font-semibold text-[#1A3C34]">
                     {item.label}
                   </span>
                   {selected && (
-                    <CheckCircle2 className="h-5 w-5 shrink-0 text-[#C8F36B]" />
+                    <CheckCircle2 className="h-5 w-5 shrink-0 text-[#1A3C34]" />
                   )}
                 </div>
-                <span className="mt-1.5 text-sm leading-relaxed text-slate-400">
+                <span className="mt-1.5 text-sm leading-relaxed text-[#525B56]">
                   {item.description}
                 </span>
               </button>
@@ -156,19 +156,19 @@ export function NavigatorQuiz() {
                 className={cn(
                   "flex flex-col items-start rounded-[16px] border p-5 text-left transition-all duration-150",
                   selected
-                    ? "border-[#C8F36B] bg-[#C8F36B]/10"
-                    : "border-white/15 bg-white/[0.03] hover:border-white/30"
+                    ? "border-[#1A3C34] bg-[#EAF0EC]"
+                    : "border-[#E2DDD3] bg-white hover:border-[#C98A2E]"
                 )}
               >
                 <div className="flex w-full items-center justify-between gap-2">
-                  <span className="text-sm font-semibold text-white">
+                  <span className="text-sm font-semibold text-[#1A3C34]">
                     {item.label}
                   </span>
                   {selected && (
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#C8F36B]" />
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1A3C34]" />
                   )}
                 </div>
-                <span className="mt-1.5 text-xs leading-relaxed text-slate-400">
+                <span className="mt-1.5 text-xs leading-relaxed text-[#525B56]">
                   {item.description}
                 </span>
               </button>
@@ -190,19 +190,19 @@ export function NavigatorQuiz() {
                 className={cn(
                   "flex flex-col items-start rounded-[16px] border p-5 text-left transition-all duration-150",
                   selected
-                    ? "border-[#C8F36B] bg-[#C8F36B]/10"
-                    : "border-white/15 bg-white/[0.03] hover:border-white/30"
+                    ? "border-[#1A3C34] bg-[#EAF0EC]"
+                    : "border-[#E2DDD3] bg-white hover:border-[#C98A2E]"
                 )}
               >
                 <div className="flex w-full items-center justify-between gap-2">
-                  <span className="text-base font-semibold text-white">
+                  <span className="text-base font-semibold text-[#1A3C34]">
                     {item.label}
                   </span>
                   {selected && (
-                    <CheckCircle2 className="h-5 w-5 shrink-0 text-[#C8F36B]" />
+                    <CheckCircle2 className="h-5 w-5 shrink-0 text-[#1A3C34]" />
                   )}
                 </div>
-                <span className="mt-1.5 text-sm leading-relaxed text-slate-400">
+                <span className="mt-1.5 text-sm leading-relaxed text-[#525B56]">
                   {item.description}
                 </span>
               </button>
@@ -218,31 +218,31 @@ export function NavigatorQuiz() {
             {results.map(({ initiative, reasons }, index) => (
               <div
                 key={initiative.id}
-                className="flex flex-col rounded-[18px] border border-white/15 bg-white/[0.04] p-6"
+                className="flex flex-col rounded-[16px] border border-[#E2DDD3] bg-white p-6"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <Badge variant={index === 0 ? "lime" : "dark"}>
+                  <Badge variant={index === 0 ? "navy" : "light"}>
                     {index === 0 ? "Best Match" : `Match #${index + 1}`}
                   </Badge>
-                  <span className="truncate text-[11px] font-medium text-slate-400">
+                  <span className="truncate text-[11px] font-medium text-[#666F69]">
                     {initiative.category}
                   </span>
                 </div>
-                <h4 className="mt-4 text-lg font-semibold text-white">
+                <h4 className="mt-4 font-serif text-lg font-semibold text-[#1A3C34]">
                   {initiative.title}
                 </h4>
-                <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                <p className="mt-2 text-sm leading-relaxed text-[#525B56]">
                   {initiative.shortTagline}
                 </p>
 
-                <div className="mt-4 flex-1 rounded-xl border border-white/10 bg-[#0B1220] p-3.5">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#C8F36B]">
+                <div className="mt-4 flex-1 rounded-xl border border-[#E2DDD3] bg-[#F8F6F1] p-3.5">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#8C5C14]">
                     Why this matches
                   </p>
-                  <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-200">
+                  <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-[#1C1E1C]">
                     {reasons.map((r) => (
                       <li key={r} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#C8F36B]" />
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C98A2E]" />
                         <span>{r}</span>
                       </li>
                     ))}
@@ -252,7 +252,7 @@ export function NavigatorQuiz() {
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
                   <Link
                     href={`/programs/${initiative.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-white transition-colors hover:text-[#C8F36B]"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1A3C34] transition-colors hover:text-[#8C5C14]"
                   >
                     View details
                     <ArrowRight className="h-4 w-4" />
@@ -260,7 +260,7 @@ export function NavigatorQuiz() {
                   {isPartnerProfile ? (
                     <Link
                       href="/contact"
-                      className="text-xs font-medium text-[#C8F36B] hover:underline"
+                      className="text-xs font-semibold text-[#8C5C14] hover:underline"
                     >
                       Enquire
                     </Link>
@@ -269,7 +269,7 @@ export function NavigatorQuiz() {
                       href={OFFICIAL_LINKS.whatsappCommunity}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-[#C8F36B] hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#8C5C14] hover:underline"
                     >
                       Join community
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -280,8 +280,8 @@ export function NavigatorQuiz() {
             ))}
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
-            <p className="text-xs text-slate-400">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#E2DDD3] pt-5">
+            <p className="text-xs text-[#525B56]">
               Matched deterministically from audience, goal, and engagement
               format tags across all 13 official initiatives.
             </p>
@@ -306,10 +306,10 @@ export function NavigatorQuiz() {
 
       {/* Footer navigation controls */}
       {step < 4 && (
-        <div className="mt-8 flex items-center justify-between gap-4 border-t border-white/10 pt-6">
+        <div className="mt-8 flex items-center justify-between gap-4 border-t border-[#E2DDD3] pt-6">
           <Button
             type="button"
-            variant="outlineLight"
+            variant="secondary"
             size="md"
             disabled={step === 1}
             onClick={() =>

@@ -66,31 +66,23 @@ export function GrowthSimulator() {
   }
 
   return (
-    <div className="rounded-[24px] border border-white/15 bg-[#101828] p-6 text-white sm:p-8 lg:p-10">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-6">
+    <div className="rounded-[20px] border border-[#E2DDD3] bg-white p-6 text-[#1C1E1C] sm:p-8 lg:p-10">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E2DDD3] pb-6">
         <div>
-          <Badge variant="lime">Interactive Demo • Simulation Only</Badge>
-          <h3 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
+          <Badge variant="teal">Interactive Demo • Simulation Only</Badge>
+          <h3 className="mt-3 font-serif text-2xl font-semibold tracking-tight text-[#1A3C34] sm:text-3xl">
             Growth Journey Simulator
           </h3>
-          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-300">
+          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#525B56]">
             Preview how small, consistent actions could progress across five
             symbolic stages. This is strictly a client-side demonstration — it
-            does <strong className="text-white">not</strong> issue official
+            does <strong className="text-[#1A3C34]">not</strong> issue official
             certificates, points, appreciation scores, or credentials.
           </p>
         </div>
 
         <Badge
-          variant="dark"
-          className={cn(
-            "border-white/20",
-            isComplete
-              ? "text-[#C8F36B]"
-              : paused
-                ? "text-amber-300"
-                : "text-white"
-          )}
+          variant={isComplete ? "navy" : paused ? "amber" : "light"}
         >
           {isComplete
             ? "Demo Complete"
@@ -103,13 +95,13 @@ export function GrowthSimulator() {
       {/* Visual progress bar */}
       <div className="mt-7">
         <div className="flex items-center justify-between text-xs font-semibold">
-          <span className="text-slate-300">
+          <span className="text-[#525B56]">
             Demo progress: {wins} of {maxWins} milestones
           </span>
-          <span className="text-[#C8F36B]">{progressPct}%</span>
+          <span className="text-[#8C5C14]">{progressPct}%</span>
         </div>
         <div
-          className="mt-2 h-3 w-full overflow-hidden rounded-full bg-white/10"
+          className="mt-2 h-3 w-full overflow-hidden rounded-full bg-[#E2DDD3]"
           role="progressbar"
           aria-valuenow={progressPct}
           aria-valuemin={0}
@@ -117,7 +109,7 @@ export function GrowthSimulator() {
           aria-label="Growth journey demonstration progress"
         >
           <div
-            className="h-full rounded-full bg-[#C8F36B] transition-all duration-300"
+            className="h-full rounded-full bg-[#1A3C34] transition-all duration-300"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -132,30 +124,30 @@ export function GrowthSimulator() {
             <div
               key={stage.level}
               className={cn(
-                "rounded-[16px] border p-4 transition-colors",
+                "rounded-[14px] border p-4 transition-colors",
                 achieved
-                  ? "border-[#C8F36B]/60 bg-[#C8F36B]/10"
+                  ? "border-[#1A3C34]/40 bg-[#EAF0EC]"
                   : active
-                    ? "border-[#7167E8] bg-[#7167E8]/15"
-                    : "border-white/10 bg-white/[0.03]"
+                    ? "border-[#C98A2E] bg-[#F7EFE1]"
+                    : "border-[#E2DDD3] bg-[#F8F6F1]"
               )}
             >
               <span
                 className={cn(
                   "text-[11px] font-semibold uppercase tracking-[0.12em]",
                   achieved
-                    ? "text-[#C8F36B]"
+                    ? "text-[#1A3C34]"
                     : active
-                      ? "text-[#A59FF7]"
-                      : "text-slate-400"
+                      ? "text-[#8C5C14]"
+                      : "text-[#666F69]"
                 )}
               >
                 Level {stage.level}
               </span>
-              <p className="mt-1 text-base font-semibold text-white">
+              <p className="mt-1 text-base font-semibold text-[#1A3C34]">
                 {stage.name}
               </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#525B56]">
                 {stage.description}
               </p>
             </div>
@@ -178,7 +170,7 @@ export function GrowthSimulator() {
 
         <Button
           type="button"
-          variant="outlineLight"
+          variant="secondary"
           size="md"
           disabled={isComplete}
           onClick={handleTogglePause}
@@ -198,7 +190,7 @@ export function GrowthSimulator() {
 
         <Button
           type="button"
-          variant="outlineLight"
+          variant="secondary"
           size="md"
           onClick={handleRestart}
         >
@@ -208,19 +200,19 @@ export function GrowthSimulator() {
       </div>
 
       {/* Activity feed */}
-      <div className="mt-8 rounded-[18px] border border-white/10 bg-[#0B1220] p-5">
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#C8F36B]">
-          <Activity className="h-4 w-4" />
+      <div className="mt-8 rounded-[16px] border border-[#E2DDD3] bg-[#F8F6F1] p-5">
+        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#8C5C14]">
+          <Activity className="h-4 w-4 text-[#C98A2E]" />
           Simulation Activity Feed
         </div>
         <ul className="mt-4 space-y-2.5 text-xs sm:text-sm">
           {feed.map((entry) => (
             <li
               key={entry.id}
-              className="flex flex-wrap items-start justify-between gap-2 border-b border-white/5 pb-2.5 last:border-none last:pb-0"
+              className="flex flex-wrap items-start justify-between gap-2 border-b border-[#E2DDD3] pb-2.5 last:border-none last:pb-0"
             >
-              <span className="text-slate-200">{entry.label}</span>
-              <span className="rounded-md bg-white/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-300">
+              <span className="text-[#1C1E1C]">{entry.label}</span>
+              <span className="rounded-md border border-[#E2DDD3] bg-white px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#525B56]">
                 {entry.tag}
               </span>
             </li>

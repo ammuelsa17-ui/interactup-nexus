@@ -9,34 +9,38 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        midnight: "#101828",
-        navy: "#0B1220",
-        ivory: "#F6F7F2",
-        lime: {
-          electric: "#C8F36B",
-          hover: "#B7E554",
+        forest: {
+          DEFAULT: "#1A3C34",
+          deep: "#122B25",
+          soft: "#244F45",
         },
-        violet: {
-          soft: "#7167E8",
-          hover: "#5E54D6",
+        sage: {
+          DEFAULT: "#4A6B5D",
+          tint: "#EAF0EC",
         },
-        slate: {
-          muted: "#667085",
+        cream: "#F8F6F1",
+        ochre: {
+          DEFAULT: "#C98A2E",
+          text: "#8C5C14",
+          light: "#D8B26E",
+          tint: "#F7EFE1",
         },
-        border: {
-          subtle: "#E4E7EC",
+        charcoal: {
+          DEFAULT: "#1C1E1C",
+          muted: "#525B56",
+          subtle: "#666F69",
+        },
+        rule: {
+          DEFAULT: "#E2DDD3",
+          strong: "#C9C3B6",
         },
       },
       fontFamily: {
-        sans: ["var(--font-plus-jakarta-sans)", "system-ui", "-apple-system", "sans-serif"],
+        sans: ["var(--font-inter)", "system-ui", "-apple-system", "sans-serif"],
+        serif: ["var(--font-source-serif)", "Georgia", "Cambria", "serif"],
       },
       maxWidth: {
-        site: "1440px",
-      },
-      borderRadius: {
-        btn: "12px",
-        card: "18px",
-        featured: "24px",
+        site: "1320px",
       },
     },
   },

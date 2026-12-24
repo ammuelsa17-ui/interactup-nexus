@@ -1,0 +1,80 @@
+{
+  "logo": "/logo/interactup-logo.png",
+  "images": {
+    "/images/interactup/events/finance-careers-cfa": "/images/interactup/events/finance-careers-cfa.png",
+    "/images/interactup/events/hustle-and-market-workshop": "/images/interactup/events/hustle-and-market-workshop.png",
+    "/images/interactup/events/inspiretalk-consulting-unlocked": "/images/interactup/events/inspiretalk-consulting-unlocked.png",
+    "/images/interactup/events/leadership-talks-bain": "/images/interactup/events/leadership-talks-bain.png",
+    "/images/interactup/events/leadership-talks-series": "/images/interactup/events/leadership-talks-series.png",
+    "/images/interactup/events/the-intense-speaking-battle": "/images/interactup/events/the-intense-speaking-battle.png",
+    "/images/interactup/events/turncoat-debate": "/images/interactup/events/turncoat-debate.png",
+    "/images/interactup/hero/hero-main": "/images/interactup/hero/hero-main.png",
+    "/images/interactup/initiatives/inspiretalk-speaking": "/images/interactup/initiatives/inspiretalk-speaking.png",
+    "/images/interactup/initiatives/pillar-careers": "/images/interactup/initiatives/pillar-careers.png",
+    "/images/interactup/initiatives/professionals-meetup-bangalore": "/images/interactup/initiatives/professionals-meetup-bangalore.png",
+    "/images/interactup/initiatives/startup-blueprint": "/images/interactup/initiatives/startup-blueprint.png"
+  },
+  "imageMeta": {
+    "/images/interactup/events/finance-careers-cfa.png": {
+      "width": 575,
+      "height": 723,
+      "orientation": "portrait"
+    },
+    "/images/interactup/events/hustle-and-market-workshop.png": {
+      "width": 717,
+      "height": 724,
+      "orientation": "square"
+    },
+    "/images/interactup/events/inspiretalk-consulting-unlocked.png": {
+      "width": 533,
+      "height": 679,
+      "orientation": "portrait"
+    },
+    "/images/interactup/events/leadership-talks-bain.png": {
+      "width": 473,
+      "height": 575,
+      "orientation": "portrait"
+    },
+    "/images/interactup/events/leadership-talks-series.png": {
+      "width": 521,
+      "height": 724,
+      "orientation": "portrait"
+    },
+    "/images/interactup/events/the-intense-speaking-battle.png": {
+      "width": 477,
+      "height": 703,
+      "orientation": "portrait"
+    },
+    "/images/interactup/events/turncoat-debate.png": {
+      "width": 568,
+      "height": 717,
+      "orientation": "portrait"
+    },
+    "/images/interactup/hero/hero-main.png": {
+      "width": 573,
+      "height": 717,
+      "orientation": "portrait"
+    },
+    "/images/interactup/initiatives/inspiretalk-speaking.png": {
+      "width": 541,
+      "height": 676,
+      "orientation": "portrait"
+    },
+    "/images/interactup/initiatives/pillar-careers.png": {
+      "width": 538,
+      "height": 534,
+      "orientation": "square"
+    },
+    "/images/interactup/initiatives/professionals-meetup-bangalore.png": {
+      "width": 478,
+      "height": 717,
+      "orientation": "portrait"
+    },
+    "/images/interactup/initiatives/startup-blueprint.png": {
+      "width": 497,
+      "height": 721,
+      "orientation": "portrait"
+    }
+  },
+  "videos": {}
+}

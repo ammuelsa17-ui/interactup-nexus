@@ -14,7 +14,7 @@ export function FeaturedPrograms() {
       <Container>
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <SectionHeading
-            eyebrow="Specialized Ecosystems"
+            eyebrow="13 Specialized Initiatives"
             title="13 initiatives organized into four clear pillars"
             description="Every program currently published by InteractUp is preserved, categorized, and easy to compare."
           />
@@ -31,17 +31,17 @@ export function FeaturedPrograms() {
             return (
               <div
                 key={category}
-                className="flex items-center justify-between rounded-[14px] border border-[#E4E7EC] bg-white px-4 py-3.5"
+                className="flex items-center justify-between rounded-[14px] border border-[#E2DDD3] bg-white px-4 py-3.5"
               >
                 <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7167E8]">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#1A3C34]">
                     Pillar 0{idx + 1}
                   </span>
-                  <p className="mt-0.5 text-sm font-semibold text-[#101828]">
+                  <p className="mt-0.5 text-sm font-semibold text-[#1A3C34]">
                     {category}
                   </p>
                 </div>
-                <span className="ml-3 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F6F7F2] text-xs font-bold text-[#101828]">
+                <span className="ml-3 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F8F6F1] text-xs font-bold text-[#1A3C34]">
                   {count}
                 </span>
               </div>

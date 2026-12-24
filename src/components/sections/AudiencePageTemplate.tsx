@@ -27,15 +27,15 @@ export function AudiencePageTemplate({
 }: AudiencePageTemplateProps) {
   return (
     <>
-      <section className="bg-[#101828] bg-grid-dark py-16 text-white sm:py-20">
+      <section className="border-b border-[#E2DDD3] bg-[#F8F6F1] bg-editorial-light py-16 text-[#1A3C34] sm:py-20">
         <Container>
-          <Badge variant="dark" className="border-white/15 bg-white/5 text-[#C8F36B]">
+          <Badge variant="dark" className="border-[#C98A2E]/35 text-[#8C5C14]">
             {eyebrow}
           </Badge>
           <h1 className="mt-5 max-w-3xl text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
             {title}
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#525B56] sm:text-lg">
             {description}
           </p>
           <div className="mt-8 flex flex-wrap gap-3.5">
@@ -47,7 +47,7 @@ export function AudiencePageTemplate({
               <Button
                 href={secondaryCta.href}
                 external={secondaryCta.external}
-                variant="outlineLight"
+                variant="secondary"
                 size="lg"
               >
                 {secondaryCta.label}
@@ -58,19 +58,19 @@ export function AudiencePageTemplate({
       </section>
 
       {/* Key outcomes */}
-      <section className="border-b border-[#E4E7EC] bg-white py-14 sm:py-16">
+      <section className="border-b border-[#E2DDD3] bg-white py-14 sm:py-16">
         <Container>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {outcomes.map((item) => (
               <div
                 key={item.title}
-                className="rounded-[18px] border border-[#E4E7EC] bg-[#F6F7F2] p-6"
+                className="rounded-[18px] border border-[#E2DDD3] bg-[#F8F6F1] p-6"
               >
-                <CheckCircle2 className="h-5 w-5 text-[#7167E8]" />
-                <h2 className="mt-4 text-lg font-semibold text-[#101828]">
+                <CheckCircle2 className="h-5 w-5 text-[#1A3C34]" />
+                <h2 className="mt-4 text-lg font-semibold text-[#1A3C34]">
                   {item.title}
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#667085]">
+                <p className="mt-2 text-sm leading-relaxed text-[#525B56]">
                   {item.description}
                 </p>
               </div>

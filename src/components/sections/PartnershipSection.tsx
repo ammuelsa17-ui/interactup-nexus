@@ -16,26 +16,26 @@ export function PartnershipSection() {
 
         <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* College card */}
-          <div className="flex flex-col rounded-[24px] border border-[#E4E7EC] bg-white p-7 sm:p-8">
-            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#7167E8]/12 text-[#7167E8]">
+          <div className="flex flex-col rounded-[24px] border border-[#E2DDD3] bg-white p-7 sm:p-8">
+            <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#C98A2E]/35 bg-[#F7EFE1] text-[#8C5C14]">
               <GraduationCap className="h-6 w-6" />
             </span>
-            <h3 className="mt-5 text-2xl font-semibold tracking-tight text-[#101828]">
+            <h3 className="mt-5 text-2xl font-semibold tracking-tight text-[#1A3C34]">
               For Colleges & Institutions
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-[#667085]">
+            <p className="mt-3 text-sm leading-relaxed text-[#525B56]">
               Launch campus chapters, host structured public-speaking and debate
               competitions, and open internship and live project pathways for
               your students.
             </p>
-            <ul className="mt-5 space-y-2 text-sm text-[#101828]">
+            <ul className="mt-5 space-y-2 text-sm text-[#1A3C34]">
               {[
                 "Campus chapters & student community onboarding",
                 "InspireTalk speaking showcases & competitions",
                 "Live project & internship-readiness exposure",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#7167E8]" />
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C98A2E]" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -48,15 +48,15 @@ export function PartnershipSection() {
             </div>
           </div>
 
-          {/* Corporate Partner card */}
-          <div className="flex flex-col rounded-[24px] border border-white/10 bg-[#101828] p-7 text-white sm:p-8">
-            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#C8F36B]/15 text-[#C8F36B]">
+          {/* Corporate Partner card — selected dark forest accent surface */}
+          <div className="flex flex-col rounded-[24px] border border-[#122B25] bg-[#1A3C34] p-7 text-white sm:p-8">
+            <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#D8B26E]/40 bg-[#122B25] text-[#D8B26E]">
               <Building2 className="h-6 w-6" />
             </span>
-            <h3 className="mt-5 text-2xl font-semibold tracking-tight text-white">
-              For Companies & Brands
+            <h3 className="mt-5 font-serif text-2xl font-semibold tracking-tight text-white">
+              For Companies &amp; Brands
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-slate-300">
+            <p className="mt-3 text-sm leading-relaxed text-[#D9E2DC]">
               Tap into a disciplined youth network for field audits, structured
               research, and campus activations coordinated through InteractUp.
             </p>
@@ -65,7 +65,7 @@ export function PartnershipSection() {
               {PARTNER_CAPABILITIES.map((cap) => (
                 <div
                   key={cap.id}
-                  className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-xs font-medium text-white"
+                  className="rounded-xl border border-white/15 bg-[#122B25] px-3 py-2.5 text-xs font-medium text-[#F8F6F1]"
                 >
                   {cap.title}
                 </div>
@@ -73,7 +73,11 @@ export function PartnershipSection() {
             </div>
 
             <div className="mt-8">
-              <Button href="/partners" variant="primary" size="md">
+              <Button
+                href="/partners"
+                size="md"
+                className="border-white bg-white text-[#1A3C34] hover:bg-[#F8F6F1]"
+              >
                 Explore Partner Portal
                 <ArrowRight className="h-4 w-4" />
               </Button>
